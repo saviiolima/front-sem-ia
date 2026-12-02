@@ -1,0 +1,11 @@
+/* Fixture de teste: problemas de CSS que o verificador deve acusar. */
+.a {
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 10px;
+  transition: all 0.3s;
+  z-index: 9999;
+}
+button { outline: none; }
+.b { animation: pulso 1s infinite; }
+@keyframes pulso { from { opacity: 0.5; } to { opacity: 1; } }

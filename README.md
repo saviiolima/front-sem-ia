@@ -1,0 +1,79 @@
+# front-sem-ia
+
+Um prompt, um estilo base e um verificador para o agente de IA (Claude Code, Cursor, Codex...) criar interfaces **consistentes e com decisões próprias**, em vez da média genérica que a IA entrega sozinha.
+
+Feito para quem programa com ajuda de IA e quer que o front saia com cara de produto, não com espaçamento aleatório e menus parecendo HTML puro.
+
+## Por que existe
+
+Dois incômodos me levaram a criar isso:
+
+1. Quando a IA escreve o front, cada componente ganha um espaçamento diferente (`margin: 13px` aqui, `gap: 19px` ali, `padding: 27px` no próximo).
+2. Menus, selects e calendários saem "crus", com o visual padrão do navegador.
+
+A ideia é simples: **escrever as decisões antes de desenhar, obrigar o agente a seguir e conferir depois**. Tokens em vez de valores soltos, regras em vez de gosto, e um plano B para quando algo não encaixar.
+
+## Como usar
+
+1. Abra o [`PROMPT.md`](./PROMPT.md), copie o bloco e cole no seu agente ao começar um projeto.
+2. Preencha só o **briefing** (produto, público, tarefa principal, dados reais). Todo o resto vale para qualquer projeto.
+3. Deixe o agente criar o `PADRAO-VISUAL.md` e os tokens. Depois rode o verificador:
+
+```bash
+node scripts/checar-estilo.mjs ./meu-projeto
+```
+
+Projeto que já existe? Use o **passo 11 (auditoria)** do prompt: ele lista o que está fora do padrão por ordem de gravidade e pede seu OK antes de mudar muito o layout.
+
+## O que tem aqui
+
+| Arquivo | Para quê |
+|---|---|
+| [`PROMPT.md`](./PROMPT.md) | O prompt completo: briefing, identidade visual, tokens, layout, componentes, mínimos, Plano B, sinais de interface genérica, registro, conferência e auditoria. |
+| [`starter/estilo-base.css`](./starter/estilo-base.css) | Tokens iniciais: espaçamento, raios, tipografia, cores por papel, sombras, camadas e movimento. Tema claro, escuro e `prefers-reduced-motion`. |
+| [`starter/PADRAO-VISUAL.md`](./starter/PADRAO-VISUAL.md) | Modelo do arquivo que o agente mantém no seu projeto, para o próximo agente seguir o mesmo sistema. |
+| [`starter/CLAUDE-trecho.md`](./starter/CLAUDE-trecho.md) | Trecho curto para o `CLAUDE.md` ou `AGENTS.md`, que reforça as regras em toda sessão. |
+| [`scripts/checar-estilo.mjs`](./scripts/checar-estilo.mjs) | Verificador estático, sem dependências. Só lê arquivos (não escreve, não usa rede). |
+
+## O que o prompt decide por você
+
+- **Espaçamento em base de 8** (4, 8, 16, 24, 32, 48, 64) e hierarquia pela proximidade entre os elementos.
+- **Raios, tipografia, cores por papel, sombras, camadas e movimento** em escalas fixas, sem valores arbitrários.
+- **Menus, dropdowns e selects** customizados e acessíveis. **Calendário e seletor de data** no padrão do projeto, em pt-BR. Nada de controle nativo "cru".
+- **Uma cor de destaque** por projeto e um **elemento central** para cada tela, com o motivo escrito.
+- **Mínimos**: texto de 16px, contraste AA, alvo de toque de 44px, 360px sem rolagem horizontal, foco visível e `prefers-reduced-motion`.
+
+## Plano B: "se X não der certo, faça Y"
+
+A parte que mais evita retrabalho. O prompt traz ordens de tentativa para os problemas comuns, do menos para o mais drástico. Alguns exemplos:
+
+- **O texto não cabe?** Quebra a linha, desce um degrau da escala (nunca abaixo de 16px no corpo), reorganiza o layout e só então trunca com tooltip.
+- **Estoura na horizontal em 360px?** Grid vira 1 coluna, confere o `min-width: 0`, a tabela vira lista ou rola dentro do próprio contêiner. Nunca `overflow-x: hidden` no body.
+- **O contraste reprova?** Ajusta o token. Nunca "resolve" com sombra ou negrito.
+- **O menu não cabe na tela?** Inverte ou desloca o popover, limita a altura com rolagem interna e, no mobile, vira gaveta ou folha de baixo.
+- **O componente customizado não existe na stack?** Instala o base acessível, pergunta antes se não puder e, só em último caso, usa o nativo com estilo completo e um comentário `exceção: motivo`.
+- **Não deu para abrir o navegador?** Escreve "não testei no navegador". Nunca diz que testou sem ter visto.
+
+## O verificador
+
+`scripts/checar-estilo.mjs` aponta, por arquivo e linha: valores arbitrários de espaçamento e raio, tamanhos de fonte fora da escala, cores soltas, `transition: all`, `z-index` acima da escala, `<select>` e `<input type="date">` nativos, `<div>` clicável, imagem sem `alt`, `dark:` espalhado, foco removido, zoom da página bloqueado e mais.
+
+```bash
+node scripts/checar-estilo.mjs ./meu-projeto           # saída legível
+node scripts/checar-estilo.mjs ./meu-projeto --json    # para outro agente ou CI ler
+node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
+```
+
+- Sai com **código 1** se houver ERRO (serve no CI). AVISO não falha.
+- Exceção real? Comente `exceção: motivo` na mesma linha ou na de cima e ela é ignorada.
+- Testes: `npm run teste` (roda nas fixtures em `scripts/fixtures/`). Requer Node 18 ou mais novo.
+
+**Limites:** é uma análise de texto, não renderiza nada. Ela não vê contraste real, rolagem horizontal nem alvo de toque. Isso só se confere no navegador (360, 768 e 1280 px, claro e escuro), como manda o passo 10 do prompt.
+
+## Estado do projeto
+
+É a v1.0 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+
+## Licença
+
+[MIT](./LICENSE). Pode usar, copiar, adaptar e redistribuir, inclusive em projetos comerciais. Manter o aviso de copyright já basta.

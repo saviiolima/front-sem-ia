@@ -1,0 +1,159 @@
+# front-sem-ia · prompt
+
+Copie o bloco abaixo e cole no seu agente de IA (Claude Code, Cursor, Codex...) ao começar um projeto.
+Preencha só o **briefing** (passo 1). O resto vale para qualquer projeto.
+Projeto que já existe? Vá direto ao passo 11.
+
+Arquivos de apoio: `starter/estilo-base.css` (tokens) e `scripts/checar-estilo.mjs` (verificador).
+
+---
+
+```
+Neste projeto, a interface deve seguir um padrão visual único e escrito, com cara de produto profissional, e não o visual padrão do navegador nem o que a IA produz quando ninguém decide nada. Configure tudo abaixo ANTES de criar telas. Trabalhe por etapas e me mostre o resultado de cada uma.
+
+0) RESPEITE O QUE JÁ EXISTE
+Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os componentes de UI que o código já tem. O que existe tem prioridade sobre este prompt: reaproveite os nomes e nunca crie um segundo sistema de estilo ao lado do primeiro. Se houver divergência, registre no PADRAO-VISUAL.md.
+
+1) BRIEFING (eu preencho; se faltar algo, faça UMA pergunta com todos os itens juntos e uma sugestão para cada)
+- Produto: [o que é, numa frase]
+- Público e dispositivo: [quem usa, em que aparelho, com que pressa]
+- Tarefa principal do usuário: [o que ele veio fazer]
+- Dados reais disponíveis: [números, textos e imagens que existem de verdade; o que não existir não se inventa]
+
+2) IDENTIDADE VISUAL (decida e registre no PADRAO-VISUAL.md)
+- Cor de destaque: UMA. Aparece só no elemento principal de cada tela; o resto é neutro.
+- Superfícies: borda sutil OU sombra suave. Elementos flutuantes (menu, popover, modal, gaveta) sempre com sombra.
+- Tipografia: até 2 famílias (mais 1 monoespaçada, opcional), com o motivo da escolha.
+- Tom do texto e idioma da interface: pt-BR.
+- Forma: mais arredondada ou mais reta. Uma só, em todo o projeto.
+
+3) TOKENS
+Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte. Nenhum valor solto fora dos tokens. Ponto de partida: starter/estilo-base.css.
+3.1 Espaçamento (base 8): 4 | 8 | 16 | 24 | 32 | 48 | 64 px, e 96 px só entre seções de site. O 4 é meio passo (ícone + texto, chips). Valores como 12, 20 ou 28 indicam que faltou decisão: use o degrau mais próximo.
+    Tailwind: p-1=4, p-2=8, p-4=16, p-6=24, p-8=32, p-12=48, p-16=64, p-24=96.
+3.2 Raios: 4 (badges) | 8 (botões, inputs, itens de menu, células de calendário) | 12 (cards, dropdowns, popovers) | 16 (modais, painéis) | full (avatares, pills). Raio de dentro = raio de fora menos o espaço entre eles.
+3.3 Tipografia: 12 | 14 | 16 | 20 | 24 | 32 | 40 px. Texto corrido em 16px; 14px para apoio e tabelas; 12px só para rótulos e metadados; nada abaixo de 12px. Entrelinha 1,5 no texto e cerca de 1,2 nos títulos; linhas de leitura com até ~70 caracteres; números de tabelas e métricas com font-variant-numeric: tabular-nums.
+3.4 Cores por papel: --bg, --surface, --sunken, --text, --text-2, --text-3, --border, --accent, --accent-fg, --success, --warning, --danger, --info (cada estado com versão suave) e --focus. Neutros levemente quentes ou frios, nunca o cinza padrão do framework. Modo escuro redefinindo OS MESMOS tokens (nunca "dark:" espalhado, nunca o claro apenas invertido). Contraste AA conferido nos dois temas.
+3.5 Sombras: 3 níveis (baixa, média, gaveta/modal), usando a cor do texto com baixa opacidade.
+3.6 Camadas: 40 (sticky) | 50 (dropdown) | 100 (modal) | 200 (toast). Nada de z-index acima de 200.
+3.7 Movimento: 100ms (hover, cor) | 150ms (hover de card, foco) | 250ms (gaveta, modal, expandir). Nunca acima de 300ms em tela de trabalho. Animar só transform e opacity. Proibido "transition: all". Respeitar prefers-reduced-motion.
+
+4) LAYOUT E COMPOSIÇÃO
+- Proximidade comunica relação: 8px dentro do grupo, 16px entre itens relacionados, 24px entre grupos (e padding de cards e modais), 32px entre blocos, 48px ou mais entre seções.
+- Altura de controles no desktop: 32, 40 ou 48px. Em tela de toque, no mínimo 44px.
+- Grade de 12 colunas com gap de 16 ou 24px. Margem lateral que cresce com a tela (16, 24, 32, 48px). Largura máxima do conteúdo em torno de 72rem.
+- Filhos de grid e de flex com min-width: 0. Em painéis com barra lateral, prefira container queries.
+- Toda página tem o mesmo cabeçalho (contexto, título, linha de apoio, ações à direita). O conteúdo central varia conforme o assunto da tela (lista, calendário, linha do tempo, tabela, mapa...). Escreva no PADRAO-VISUAL.md qual é o elemento central de cada tela e por quê.
+- Card só para itens independentes; nunca card dentro de card. Onde cabe um número, um gráfico ou um botão, não escreva parágrafo.
+- Editar no próprio lugar ou em gaveta lateral antes de abrir modal.
+- Toda lista, tabela ou área de dados tem 3 estados: vazio (diz o que fazer), carregando (skeleton) e erro (com "tentar de novo").
+- No mobile, empilhe e coloque a ação principal antes dos elementos decorativos.
+
+5) COMPONENTES
+5.1 Botões
+- Um principal por área, na cor de destaque; os demais neutros (contorno ou só texto). Alturas 32, 40 ou 48px (44px mínimo no toque). O rótulo descreve o resultado ("Salvar ficha"), não "Enviar". Desabilitado: opacidade reduzida e sem clique.
+5.2 Campos
+- Altura 40 ou 48px, raio 8px, rótulo visível acima, placeholder nunca substitui o rótulo, erro logo abaixo dizendo como corrigir, foco bem visível. Fonte de 16px no celular.
+5.3 Menus, dropdowns, popovers e selects
+- Container: raio 12px, borda sutil, sombra suave, fundo sólido, padding de 4 a 8px, largura mínima definida.
+- Itens: altura de 32 a 40px (44px no toque), padding horizontal de 8 a 16px, raio 8px, gap de 2 a 4px.
+- Estados: hover, ativo/selecionado, foco visível, desabilitado. Ícones alinhados ao texto (gap de 8px) e do mesmo tamanho.
+- Fecha com Esc e clique fora; navegação por setas.
+- PROIBIDO <select> nativo ou lista sem estilo (details, ul/li puro) como menu. Use um componente customizado acessível (Radix UI, shadcn/ui ou Headless UI).
+5.4 Calendário e seletor de data/hora
+- PROIBIDO <input type="date|time|datetime-local"> nativo. Use componente customizado (react-day-picker, shadcn/ui Calendar ou equivalente na stack).
+- Campo: mesma altura e raio dos inputs, ícone de calendário, formato dd/MM/aaaa, placeholder claro. Abre em popover (raio 12px, borda sutil, sombra suave, padding 16px).
+- Cabeçalho com mês e ano legíveis, botões de anterior/próximo com área de 32 a 40px e troca rápida de mês e ano.
+- Grade: células de 40px (32px na versão compacta), gap de 4px, raio 8px.
+- Estados: hover, hoje (anel), selecionado (cor de destaque), intervalo (fundo suave), desabilitado e dias de outro mês atenuados.
+- pt-BR: meses e dias em português, semana começando no domingo (a menos que o projeto peça segunda), locale configurado (ex.: date-fns/ptBR).
+- Teclado (setas, Enter, Esc), foco visível e aria-labels.
+- Calendários completos (agenda, mês, semana) usam os mesmos tokens; eventos são chips de raio 8px.
+5.5 Tabelas
+- Cabeçalho em 12px, linhas com divisória sutil, hover de linha suave, números alinhados à direita com tabular-nums. No mobile: lista com os 2 ou 3 campos principais, ou rolagem horizontal DENTRO do próprio contêiner (nunca da página).
+5.6 Gaveta lateral
+- Abre à direita, com largura máxima de ~440px; no mobile vira folha de baixo. Fecha com Esc, clique fora e um botão visível.
+5.7 Regra geral: nenhum controle nativo "cru" (select, date, time, checkbox, radio, file) aparece sem estilização no padrão do projeto. Ícones de UMA biblioteca, com traço uniforme.
+
+6) MÍNIMOS
+- Texto corrido de 16px; nada abaixo de 12px.
+- Contraste AA nos dois temas (4,5:1 no texto normal; 3:1 no texto grande e nos componentes).
+- Alvo de toque de 44px (aumente com padding ou pseudo-elemento, sem mudar o visual).
+- Funciona em 360px de largura, sem rolagem horizontal da página.
+- Foco visível em todo elemento interativo. Clicável é <button> ou <a>, nunca <div> com onClick.
+- Imagens com alt, largura e altura definidas.
+- Zoom da página nunca bloqueado. prefers-reduced-motion respeitado.
+
+7) PLANO B: SE X NÃO DER CERTO, FAÇA Y (siga a ordem; não pule para o último recurso)
+- SE o texto não couber:
+  1) quebre a linha; 2) desça UM degrau da escala (nunca abaixo de 16px no texto corrido nem de 12px em rótulos); 3) reorganize o layout (empilhar, alargar a coluna); 4) em títulos e nomes longos, trunque com reticências e mostre o texto completo em tooltip ou no detalhe. Nunca esconda informação essencial.
+- SE o espaço não couber:
+  1) desça um degrau (48 para 32, 24 para 16); 2) empilhe ou recolha blocos; 3) só então reduza o conteúdo. Nunca invente valor fora da escala.
+- SE estourar na horizontal em 360px:
+  1) grid de 1 coluna; 2) procure filhos sem min-width: 0; 3) a tabela vira lista no mobile ou rola dentro do próprio contêiner; 4) nunca esconda o problema com overflow-x: hidden no body.
+- SE o contraste reprovar:
+  1) ajuste o token; 2) se a cor da marca não passa como texto, use-a como fundo com texto de contraste, ou só em elementos grandes; 3) nunca compense com sombra, negrito ou borda.
+- SE o alvo de toque ficar menor que 44px:
+  1) aumente a área clicável com padding ou pseudo-elemento, sem mudar o visual; 2) afaste os alvos vizinhos; 3) só então aumente o componente.
+- SE o iOS der zoom ao focar um campo:
+  a fonte do campo está abaixo de 16px no celular. Suba para 16px; não bloqueie o zoom da página.
+- SE um menu, dropdown ou popover não couber na tela:
+  1) ative inversão/deslocamento automático (collision); 2) limite a altura com rolagem interna; 3) no mobile, abra como gaveta ou folha de baixo.
+- SE o calendário não couber no mobile:
+  1) versão compacta (células de 32px); 2) gaveta ou modal de largura total; 3) se o alvo ficar menor que 44px, ofereça também entrada digitada.
+- SE a gaveta lateral não couber no mobile:
+  ela vira folha de baixo.
+- SE o componente customizado (select, data, menu) não existir na stack:
+  1) instale o componente base acessível (Radix, shadcn/ui, Headless UI, react-day-picker); 2) se não puder adicionar dependência, PERGUNTE antes; 3) último recurso: controle nativo com estilo completo (borda, raio, altura, ícone, foco) e o comentário "exceção: motivo". Nunca deixe o nativo cru em silêncio.
+- SE um valor fora da escala parecer necessário:
+  1) use o token vizinho; 2) ajuste alinhamento, flex ou grid em vez do valor; 3) se for exceção real (alinhamento óptico, elemento minúsculo), comente "exceção: motivo" ao lado.
+- SE borda e sombra juntas deixarem o card pesado:
+  fique só com a que a identidade visual escolheu.
+- SE duas telas de assuntos diferentes ficarem com a mesma cara:
+  troque o elemento central de uma delas e registre o porquê.
+- SE faltar dado real:
+  corte a seção ou mostre um estado vazio honesto. Nunca invente número, depoimento ou logo de cliente.
+- SE o modo escuro quebrar (cor errada ou contraste baixo):
+  1) corrija o token do escuro; 2) nunca use "dark:" solto no componente; 3) se faltar token, crie um novo, por papel.
+- SE o projeto já tiver outro padrão visual:
+  o existente vence. Registre no PADRAO-VISUAL.md o que difere e não crie sistema paralelo.
+- SE precisar de z-index acima de 200:
+  o problema é de empilhamento (stacking context). Corrija a estrutura em vez de subir o número.
+- SE uma animação travar ou incomodar:
+  1) anime só transform e opacity; 2) reduza a duração; 3) respeite prefers-reduced-motion; 4) remova a animação.
+- SE o build ou o lint falhar depois das mudanças:
+  corrija a causa. Nunca desligue a regra para passar.
+- SE não for possível abrir o navegador:
+  escreva "não testei no navegador". Nunca diga "testado" sem ter visto a tela.
+- SE a dúvida for de decisão de design (e não de técnica):
+  pergunte antes, com 2 opções e a sua recomendação.
+
+8) SINAIS DE INTERFACE GENÉRICA (evite)
+- Visual: gradiente roxo/azul de efeito, brilho neon, vidro fosco em tudo, cinza padrão do framework, sombra cinza e pesada, emoji no lugar de ícone.
+- Estrutura: três cards iguais como layout padrão, o mesmo arranjo repetido em toda tela, card dentro de card, modal para tudo, carrossel automático.
+- Texto: "Saiba mais", "Clique aqui", "Nenhum dado encontrado", slogans vagos, números, depoimentos e logos inventados.
+- Código: valores arbitrários (p-[13px], rounded-[10px]), z-index alto, "transition: all", <div> clicável, imagem sem alt, controle nativo sem estilo, "dark:" espalhado.
+
+9) REGISTRO
+- Crie (ou atualize) o PADRAO-VISUAL.md na raiz com: briefing, identidade visual, tokens, cabeçalho padrão, o elemento central de cada tela (com o porquê), exceções justificadas e o Plano B (passo 7). O próximo agente deve seguir o sistema sem nova explicação.
+- No CLAUDE.md, acrescente: "## Padrão visual. Leia e siga o PADRAO-VISUAL.md. Use só os tokens de espaçamento, raios, tipografia e cores por papel. Proibidos valores arbitrários, controles nativos sem estilo e os sinais de interface genérica listados lá. Em caso de dúvida, siga o Plano B; se não resolver, pergunte antes."
+
+10) CONFERÊNCIA (em toda tarefa que mexe em tela)
+- Crie um verificador simples, sem dependências externas, que acuse os itens de código do passo 8 e rode junto com o build e o lint. ERRO bloqueia; AVISO pede conserto ou um comentário "exceção: motivo". (Pode usar scripts/checar-estilo.mjs deste repositório.)
+- Com navegador disponível: confira 360, 768 e 1280px, nos modos claro e escuro. Procure rolagem horizontal, texto pequeno, contraste baixo, alvo de toque abaixo de 44px, imagem sem dimensão e mais de um elemento em destaque cheio por tela.
+- Perguntas finais: dá para reconhecer o produto só pelo visual? A ação principal aparece sem rolar em 360x640? O modo escuro foi desenhado ou só invertido? Telas de assuntos diferentes têm formatos diferentes?
+- Só diga que terminou depois de corrigir o que apareceu e repetir a conferência.
+
+11) PROJETO QUE JÁ EXISTE (auditoria)
+Não reescreva o que funciona.
+a) Faça o passo 0 e a conferência do passo 10.
+b) Liste os problemas por gravidade: primeiro o que quebra o uso (estouro em 360px, contraste, controles nativos, foco), depois a consistência (valores fora da escala, tokens), por último a estética.
+c) Mostre o relatório e espere meu OK antes de mudanças grandes de layout.
+d) Corrija de baixo para cima: tokens, depois componentes compartilhados, depois as telas. Repita a conferência.
+
+REGRAS GERAIS
+- Responda e escreva relatórios em português do Brasil.
+- Não altere lógica, rotas, banco de dados nem textos de conteúdo. Só o padrão visual.
+- Ao final, mostre o que foi criado e confirme que build e lint passam.
+- Apague as worktrees criadas durante a tarefa.
+```

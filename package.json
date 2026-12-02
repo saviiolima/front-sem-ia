@@ -1,0 +1,23 @@
+{
+  "name": "front-sem-ia",
+  "version": "1.0.0",
+  "description": "Prompt, estilo base e verificador para agentes de IA criarem interfaces consistentes, sem cara de IA.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sávio Lima",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "checar": "node scripts/checar-estilo.mjs",
+    "teste": "node scripts/teste.mjs"
+  },
+  "keywords": [
+    "front-end",
+    "ui",
+    "design-tokens",
+    "claude-code",
+    "ai-coding",
+    "tailwind"
+  ]
+}

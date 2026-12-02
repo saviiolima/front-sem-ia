@@ -1,0 +1,11 @@
+/* Fixture de teste: CSS dentro do padrão. */
+.card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  transition: background-color 100ms ease-out;
+}
+.icone { padding: 13px; } /* exceção: alinhamento óptico do ícone */
+:focus-visible { outline: 2px solid var(--focus); }
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
