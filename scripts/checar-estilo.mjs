@@ -38,8 +38,9 @@ const Z_MAX = 200;
 const achados = [];
 const flags = { animacao: false, reduzida: false };
 
+// só vale "exceção: motivo"; a palavra solta num comentário qualquer não silencia nada
 function ignorada(linhas, linha) {
-  const re = /exce[cç][aã]o/i;
+  const re = /exce[cç][aã]o\s*:\s*[^\s*\/}-]/i;
   return re.test(linhas[linha - 1] ?? "") || re.test(linhas[linha - 2] ?? "");
 }
 
@@ -71,6 +72,42 @@ function paraPx(valor) {
   if (!m) return null;
   const n = parseFloat(m[1]);
   return Math.abs(m[2] === "rem" ? n * 16 : n);
+}
+
+// A tag inteira que começa em "inicio". Um ">" dentro de aspas ou de {} (ex.: "=>") não a encerra.
+// "atributos" é a mesma tag sem o conteúdo das {}, para não confundir com o que está dentro delas.
+function lerTag(texto, inicio) {
+  let chaves = 0;
+  let aspas = "";
+  let atributos = "";
+  const fim = Math.min(texto.length, inicio + 5000);
+  for (let i = inicio; i < fim; i++) {
+    const c = texto[i];
+    if (aspas) {
+      if (c === "\\") i++;
+      else if (c === aspas) aspas = "";
+      if (!chaves) atributos += c;
+      continue;
+    }
+    if (chaves && c === "/" && texto[i + 1] === "*") {
+      const f = texto.indexOf("*/", i + 2);
+      i = f < 0 ? fim : f + 1;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === "`") aspas = c;
+    else if (c === "{") chaves++;
+    else if (c === "}") chaves = Math.max(0, chaves - 1);
+    if (!chaves) atributos += c;
+    if (!chaves && c === ">") return atributos;
+  }
+  return null;
+}
+
+// o valor em "pos" faz parte da definição de uma variável CSS (--nome: ...)?
+function ehDefinicaoDeToken(texto, pos) {
+  let i = pos - 1;
+  while (i >= 0 && !";{}".includes(texto[i])) i--;
+  return /^\s*--[\w-]+\s*:/.test(texto.slice(i + 1, pos).replace(/\/\*[\s\S]*?\*\//g, ""));
 }
 
 // Tira var(), calc(), clamp()... (inclusive aninhados) e deixa só os valores soltos.
@@ -151,6 +188,7 @@ function varrerArquivo(caminho, rel) {
     );
     achar(/#[0-9a-fA-F]{3,8}\b/g, (m, l) => {
       if (texto[m.index - 1] === "[") return; // já reportado acima
+      if (ehDefinicaoDeToken(texto, m.index)) return;
       const linha = linhas[l - 1] ?? "";
       if (/href\s*=|url\(#|to\s*=/.test(linha)) return;
       if (![3, 4, 6, 8].includes(m[0].length - 1)) return;
@@ -235,12 +273,18 @@ function varrerArquivo(caminho, rel) {
       A("ERRO", "select-nativo", l, "<select> nativo", "use um componente customizado acessível (Radix, shadcn/ui, Headless UI)"));
     achar(/type\s*=\s*\{?\s*["'`](?:date|time|datetime-local)["'`]/g, (m, l) =>
       A("ERRO", "data-nativo", l, "input de data/hora nativo", "use um seletor customizado (react-day-picker, shadcn/ui Calendar)"));
-    achar(/<(?:div|span)\b[^>]*?\bon[Cc]lick\s*=/g, (m, l) =>
-      A("ERRO", "div-clicavel", l, "elemento não semântico com clique", "use <button> ou <a>"));
-    achar(/<img\b(?![^>]*\balt\s*=)[^>]*>/gi, (m, l) =>
-      A("ERRO", "img-sem-alt", l, "<img> sem alt", "descreva a imagem (ou alt=\"\" se for decorativa)"));
-    achar(/<img\b(?=[^>]*\balt\s*=)(?![^>]*\bwidth\s*=)[^>]*>/gi, (m, l) =>
-      A("AVISO", "img-sem-dimensao", l, "<img> sem width", "defina width e height para evitar salto de layout"));
+    achar(/<(?:div|span)\b/g, (m, l) => {
+      if (/\son[Cc]lick\s*=/.test(lerTag(texto, m.index) ?? ""))
+        A("ERRO", "div-clicavel", l, "elemento não semântico com clique", "use <button> ou <a>");
+    });
+    achar(/<img\b/gi, (m, l) => {
+      const tag = lerTag(texto, m.index);
+      if (tag === null) return;
+      if (!/\balt\s*=/i.test(tag))
+        A("ERRO", "img-sem-alt", l, "<img> sem alt", "descreva a imagem (ou alt=\"\" se for decorativa)");
+      else if (!/\bwidth\s*=/i.test(tag))
+        A("AVISO", "img-sem-dimensao", l, "<img> sem width", "defina width e height para evitar salto de layout");
+    });
     achar(/user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?(?![\d.])/g, (m, l) =>
       A("ERRO", "zoom-bloqueado", l, "zoom da página bloqueado", "remova user-scalable=no e maximum-scale=1"));
   }
