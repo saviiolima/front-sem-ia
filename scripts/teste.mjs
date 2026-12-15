@@ -34,6 +34,13 @@ ok(bom.status === 0, "fixture boa sai com código 0");
 const rb = JSON.parse(bom.stdout);
 ok(rb.achados.length === 0, `fixture boa sem achados (achou ${rb.achados.length})`);
 
+// casos que já enganaram o verificador
+const arm = JSON.parse(rodar("armadilhas").stdout).achados;
+const tem = (regra, linha) => arm.some((a) => a.regra === regra && a.linha === linha && a.arquivo.endsWith(".tsx"));
+ok(tem("select-nativo", 3), 'a palavra "exceção" solta não silencia o achado');
+ok(tem("div-clicavel", 4), "div clicável com arrow function antes do onClick");
+ok(arm.length === 2, `nada além disso: img com arrow e "exceção: motivo" (achou ${arm.length})`);
+
 const inexistente = spawnSync(process.execPath, [script, join(aqui, "nao-existe")], { encoding: "utf8" });
 ok(inexistente.status === 2, "pasta inexistente sai com código 2");
 

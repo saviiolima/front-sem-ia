@@ -9,3 +9,10 @@
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
 }
+:root {
+  --accent: #1d5d78;
+  --surface: #ffffff; --text: #1b1a18;
+  --shadow-low:
+    0 1px 2px #0000000d,
+    0 4px 12px #0000001a;
+}
