@@ -195,5 +195,5 @@ REGRAS GERAIS
 - Responda e escreva relatórios em português do Brasil.
 - Não altere lógica, rotas, banco de dados nem textos de conteúdo. Só o padrão visual.
 - Ao final, mostre o que foi criado e confirme que build e lint passam.
-- Apague as worktrees criadas durante a tarefa.
+- Ao terminar, liste as worktrees e branches que você criou e pergunte antes de apagar. Nunca apague as que você não criou.
 ```
