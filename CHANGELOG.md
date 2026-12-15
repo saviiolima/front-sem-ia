@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.4.0] - 2026-12-15
+
+- `OPCOES.md`: mais três assuntos de site e ideias de página, catálogo e movimento por gatilho.
+- Passo 5.10 do prompt: o conteúdo não depende de animação para aparecer.
+
 ## [1.3.0] - 2026-12-15
 
 - `OPCOES.md`: opções por assunto do site, com paletas na regra 60/30/10 e detalhes de acabamento.

@@ -16,6 +16,9 @@ Pontos de partida, não regras. Os números de menu são os do passo 5.8 do prom
 | Academia, esporte ou evento | B ou A | 3 (cresce e vira menu) | entrada em sequência |
 | Portfólio, música ou cultura | C ou A | 9 (título que encolhe) | revelar imagem, elemento compartilhado |
 | Conteúdo, blog ou notícias | C ou D | 9 (título que encolhe) | o mínimo |
+| Arquitetura ou imóveis | C ou A | 9 (título que encolhe) | revelar foto, pouco texto animado |
+| Turismo ou hospedagem | E ou A | 1 (encolhe ao rolar) | carrossel com encaixe, revelar foto |
+| Serviços | D ou B | 6 (busca embaixo) ou 1 | o mínimo, confirmação clara |
 
 Não achou o seu? Diga ao agente o assunto e peça 2 ou 3 opções com a recomendação dele.
 
@@ -51,7 +54,34 @@ Servem para qualquer assunto. Marque os que quiser.
 - [ ] **`dvh` no celular:** troque `100vh` por `100dvh`, que acompanha a barra do navegador.
 - [ ] **`multiply` em foto de fundo branco:** `mix-blend-mode: multiply` faz o branco sumir sobre fundo claro.
 
-## 4. Como usar com o agente
+## 4. Ideias de página e de movimento
+
+Referências de estilo, para inspirar. Recrie do seu jeito, com seus textos e imagens; não copie código de terceiros sem conferir a licença.
+
+**Abertura do site**
+- [ ] Foto real em tela cheia, marca grande, uma frase e um único botão.
+- [ ] Menu reduzido à palavra "Menu" no canto, quando há poucas páginas.
+- [ ] Menu em pílulas flutuantes no topo, com busca (atalho `Ctrl+K` ou `⌘K`).
+- [ ] Bloco de apresentação em texto grande, com muito respiro e um link com seta.
+
+**Catálogo ou lista grande**
+- [ ] Filtros por categoria com a contagem de itens em cada um.
+- [ ] Prévia ao vivo dentro do próprio cartão.
+- [ ] Favoritos.
+
+**Movimento, por gatilho** (escolha poucos; valem os limites do passo 5.10 do prompt)
+
+| Gatilho | Exemplos |
+|---|---|
+| Passar o mouse | imagem que reage, rastro de imagens |
+| Rolagem | cartões que se empilham, texto ou foto que se revela |
+| Clique | cortina entre slides |
+| Carregamento | título que se escreve |
+| Teclado | atalho de busca, setas no carrossel |
+
+Referência visitada: [oacervo.app](https://oacervo.app/), acervo de templates e componentes animados, com licença própria.
+
+## 5. Como usar com o agente
 
 Cole depois do prompt, trocando o que estiver entre colchetes:
 
