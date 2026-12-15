@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0] - 2026-12-15
+
+- Passo 5.8: padrões de navegação e barra de menu no mobile.
+- Passo 5.9: tela de login e cadastro, com os provedores à escolha de quem usa o prompt (novo item no briefing).
+- Passo 5.10: movimento e resposta (princípios de UX e animação).
+- Plano B e sinais de interface genérica atualizados; `PADRAO-VISUAL.md` com os novos campos.
+
 ## [1.1.1] - 2026-12-15
 
 Correções no verificador:

@@ -19,6 +19,7 @@ Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os comp
 - Público e dispositivo: [quem usa, em que aparelho, com que pressa]
 - Tarefa principal do usuário: [o que ele veio fazer]
 - Dados reais disponíveis: [números, textos e imagens que existem de verdade; o que não existir não se inventa]
+- Formas de entrar (se houver login): [Google, Apple, Microsoft, GitHub, telefone, e-mail ou outra; escolha as que o produto vai usar]
 
 2) IDENTIDADE VISUAL (decida e registre no PADRAO-VISUAL.md)
 - Cor de destaque: UMA. Aparece só no elemento principal de cada tela; o resto é neutro.
@@ -36,7 +37,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 3.4 Cores por papel: --bg, --surface, --sunken, --text, --text-2, --text-3, --border, --accent, --accent-fg, --success, --warning, --danger, --info (cada estado com versão suave) e --focus. Neutros levemente quentes ou frios, nunca o cinza padrão do framework. Modo escuro redefinindo OS MESMOS tokens (nunca "dark:" espalhado, nunca o claro apenas invertido). Contraste AA conferido nos dois temas.
 3.5 Sombras: 3 níveis (baixa, média, gaveta/modal), usando a cor do texto com baixa opacidade.
 3.6 Camadas: 40 (sticky) | 50 (dropdown) | 100 (modal) | 200 (toast). Nada de z-index acima de 200.
-3.7 Movimento: 100ms (hover, cor) | 150ms (hover de card, foco) | 250ms (gaveta, modal, expandir). Nunca acima de 300ms em tela de trabalho. Animar só transform e opacity. Proibido "transition: all". Respeitar prefers-reduced-motion.
+3.7 Movimento: 100ms (hover, cor) | 150ms (hover de card, foco) | 250ms (gaveta, modal, expandir). Nunca acima de 300ms em tela de trabalho. Animar transform e opacity (exceções pontuais: filter: blur na troca de ícone e clip-path ao revelar imagem). Proibido "transition: all". Respeitar prefers-reduced-motion.
 
 4) LAYOUT E COMPOSIÇÃO
 - Proximidade comunica relação: 8px dentro do grupo, 16px entre itens relacionados, 24px entre grupos (e padding de cards e modais), 32px entre blocos, 48px ou mais entre seções.
@@ -74,6 +75,43 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 5.6 Gaveta lateral
 - Abre à direita, com largura máxima de ~440px; no mobile vira folha de baixo. Fecha com Esc, clique fora e um botão visível.
 5.7 Regra geral: nenhum controle nativo "cru" (select, date, time, checkbox, radio, file) aparece sem estilização no padrão do projeto. Ícones de UMA biblioteca, com traço uniforme.
+5.8 Navegação e barra de menu (mobile)
+- A barra padrão (5 ícones iguais, chapada, colada no rodapé) é sinal de interface genérica. Escolha 1 ou 2 padrões abaixo conforme o produto; nunca todos.
+  1) Encolhe ao rolar, deixando o item ativo, e volta ao subir.
+  2) Pílula flutuante: a barra descola da borda e o item ativo ganha rótulo.
+  3) Cresce e vira menu: o botão de criar expande a própria barra com as ações.
+  4) Deslizar entre abas, com o indicador acompanhando o dedo.
+  5) Ícone que anima ao ser selecionado.
+  6) Busca embaixo, perto do polegar, subindo junto com o teclado.
+  7) Menu lateral que empurra a tela atual para o lado.
+  8) Segurar para abrir atalhos.
+  9) Título grande que encolhe para o topo ao rolar.
+  10) Deslizar da borda para voltar.
+- Todo gesto (deslizar, segurar, puxar) tem também um caminho visível por toque e teclado.
+5.9 Login e cadastro
+- Sem abas "Entrar / Criar conta": o mesmo fluxo atende quem é novo e quem já tem conta.
+- Os provedores ficam em aberto: use os do briefing (Google, Apple, Microsoft, GitHub, telefone ou outro). Se não estiverem definidos, PERGUNTE; não presuma nenhum. Siga o guia de marca de cada provedor e as regras da loja onde o app será publicado.
+- Os provedores vêm primeiro, um botão de largura total para cada ("Continuar com ..."). E-mail vira mais um botão ("Continuar com e-mail"), e os campos só aparecem depois do toque.
+- Sem saudação genérica ("Bem-vindo de volta!") e sem card em volta: marca e botões bastam.
+- No fundo, arte ou foto de verdade do produto, não gradiente de efeito. No celular, desça a marca e os botões para perto do polegar.
+- Política de privacidade e termos de uso continuam visíveis.
+- Marque com a etiqueta "Último usado" a forma de entrada usada da última vez neste aparelho.
+5.10 Movimento e resposta (use onde ajuda a entender; nunca de enfeite)
+- Número que muda: os dígitos rolam, não pulam.
+- Listas: entrada em sequência curta, um item após o outro.
+- Continuidade: o card tocado cresce e vira a tela (elemento compartilhado); o menu nasce de onde foi tocado; o botão se transforma, sem troca seca.
+- Confirmação: o botão pulsa e mostra o resultado ("Salvo"). Erro de senha ou código: sacode o campo e mostra a mensagem.
+- Toque e rolagem: carrossel (só manual) para num card inteiro; no fim da lista, efeito elástico; esmagar e esticar de leve.
+- Antecipação: antes de sair, o elemento dá um pequeno recuo na direção contrária.
+- Mudança que passa despercebida: leve o item até o destino (ex.: o produto voa para a sacola).
+- Animação interrompível: dá para mudar de ideia no meio. Um peteleco rápido e curto já fecha a folha ou o cartão.
+- Modal ou diálogo: escureça o fundo.
+- Ação repetida o tempo todo (ex.: menu muito usado): abre na hora, sem animação.
+- Resposta visível em menos de 400ms (limite de Doherty); carregando, mostre o formato da tela (skeleton).
+- Espera longa: mostre as etapas REAIS acontecendo. Nunca crie demora nem progresso falso.
+- Lei de Fitts: a ação principal é grande e fica perto. Lei de Hick: menos opções por vez.
+- Destaque o diferente (efeito Von Restorff): só a opção recomendada.
+- Pico e fim: capriche no momento principal e na tela de conclusão.
 
 6) MÍNIMOS
 - Texto corrido de 16px; nada abaixo de 12px.
@@ -119,6 +157,8 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
   o existente vence. Registre no PADRAO-VISUAL.md o que difere e não crie sistema paralelo.
 - SE precisar de z-index acima de 200:
   o problema é de empilhamento (stacking context). Corrija a estrutura em vez de subir o número.
+- SE um gesto ou animação não der para fazer na stack:
+  1) use uma versão mais simples com transform e opacity; 2) se precisar de biblioteca nova, PERGUNTE antes; 3) entregue sem a animação. A função nunca depende dela.
 - SE uma animação travar ou incomodar:
   1) anime só transform e opacity; 2) reduza a duração; 3) respeite prefers-reduced-motion; 4) remova a animação.
 - SE o build ou o lint falhar depois das mudanças:
@@ -130,7 +170,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 
 8) SINAIS DE INTERFACE GENÉRICA (evite)
 - Visual: gradiente roxo/azul de efeito, brilho neon, vidro fosco em tudo, cinza padrão do framework, sombra cinza e pesada, emoji no lugar de ícone.
-- Estrutura: três cards iguais como layout padrão, o mesmo arranjo repetido em toda tela, card dentro de card, modal para tudo, carrossel automático.
+- Estrutura: três cards iguais como layout padrão, o mesmo arranjo repetido em toda tela, card dentro de card, modal para tudo, carrossel automático, barra de menu padrão de 5 ícones iguais, login com abas dentro de um card.
 - Texto: "Saiba mais", "Clique aqui", "Nenhum dado encontrado", slogans vagos, números, depoimentos e logos inventados.
 - Código: valores arbitrários (p-[13px], rounded-[10px]), z-index alto, "transition: all", <div> clicável, imagem sem alt, controle nativo sem estilo, "dark:" espalhado.
 

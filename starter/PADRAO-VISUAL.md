@@ -7,6 +7,7 @@
 - **Público e dispositivo:** [quem usa, em que aparelho, com que pressa]
 - **Tarefa principal do usuário:** [o que ele veio fazer]
 - **Dados reais disponíveis:** [o que existe de verdade; o resto não se inventa]
+- **Formas de entrar:** [provedores escolhidos, se houver login]
 
 ## 2. Identidade visual
 - **Cor de destaque (uma só):** [nome e valor; só no elemento principal de cada tela]
@@ -34,6 +35,8 @@ Fonte única: `estilo-base.css` (ou o tema do framework). Nada de valor solto fo
 
 ## 6. Componentes
 Decisões já tomadas (botões, campos, menus, calendário, tabelas, gaveta).
+Navegação: [1 ou 2 padrões do passo 5.8]
+Movimento: [o que anima e onde, passo 5.10]
 Lembretes: nenhum controle nativo "cru"; um botão principal por área; estados vazio, carregando e erro em toda lista.
 
 ## 7. Exceções justificadas
