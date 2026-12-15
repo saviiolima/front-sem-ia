@@ -1,2 +1,10 @@
 <!-- Fixture de teste: bloqueia o zoom da página. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<!-- Classes do Tailwind fora da base 8, clique em HTML puro, var() misturado e rem. -->
+<div class="p-3 md:gap-5 py-3.5">fora da escala</div>
+<div onclick="abrir()">clicável</div>
+<style>
+  .misto { margin: var(--space-2) 13px; }
+  .fonte { font-size: 0.78rem; }
+  .canto { border-radius: 1.25rem; }
+</style>

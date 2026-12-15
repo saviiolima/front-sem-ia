@@ -29,6 +29,17 @@ for (const c of [
   "sem-reduced-motion",
 ]) ok(codigos.has(c), `detecta "${c}"`);
 
+// casos que já passaram sem aviso: confere cada um pelo trecho acusado
+for (const [regra, trecho] of [
+  ["espaco-fora-da-escala", "p-3 "],
+  ["espaco-fora-da-escala", "gap-5"],
+  ["espaco-fora-da-escala", "py-3.5"],
+  ["espaco-fora-da-escala", "var(--space-2) 13px"],
+  ["fonte-fora-da-escala", "0.78rem"],
+  ["raio-fora-da-escala", "1.25rem"],
+]) ok(rel.achados.some((a) => a.regra === regra && a.msg.includes(trecho)), `${regra}: ${trecho.trim()}`);
+ok(rel.achados.some((a) => a.regra === "div-clicavel" && a.arquivo === "pagina.html"), "div-clicavel: onclick em HTML puro");
+
 const bom = rodar("bom");
 ok(bom.status === 0, "fixture boa sai com código 0");
 const rb = JSON.parse(bom.stdout);
