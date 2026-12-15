@@ -1,0 +1,61 @@
+# Opções para escolher
+
+Isto não é um prompt para colar inteiro. É um cardápio: veja **sobre o que é o seu site**, escolha o que combina e leve só a sua escolha para o agente, junto com o [`PROMPT.md`](./PROMPT.md). Nada aqui é obrigatório.
+
+## 1. Sobre o que é o seu site?
+
+Pontos de partida, não regras. Os números de menu são os do passo 5.8 do prompt.
+
+| Seu site é... | Paleta | Menu no celular | Movimento que ajuda |
+|---|---|---|---|
+| Loja ou catálogo | A, C ou E | 1 (encolhe ao rolar) e 6 (busca embaixo) | produto voa para a sacola, card vira a tela |
+| Painel, sistema ou SaaS | A ou D | 7 (menu lateral) | quase nenhum: ação repetida abre na hora |
+| Finanças | F ou D | 2 (pílula flutuante) | números rolando, confirmação clara |
+| Saúde e bem-estar | D | 2 (pílula flutuante) | poucas animações, curtas e calmas |
+| Comida, café ou delivery | E ou C | 1 (encolhe ao rolar) | carrossel com encaixe, pulsar ao adicionar |
+| Academia, esporte ou evento | B ou A | 3 (cresce e vira menu) | entrada em sequência |
+| Portfólio, música ou cultura | C ou A | 9 (título que encolhe) | revelar imagem, elemento compartilhado |
+| Conteúdo, blog ou notícias | C ou D | 9 (título que encolhe) | o mínimo |
+
+Não achou o seu? Diga ao agente o assunto e peça 2 ou 3 opções com a recomendação dele.
+
+## 2. Paletas na regra 60/30/10
+
+60% da tela na cor **base** (fundos), 30% na **secundária** (blocos, texto, superfícies de apoio) e 10% no **destaque** (botão principal e o que precisa chamar atenção).
+
+| | Clima | Base 60% | Secundária 30% | Destaque 10% | Texto sobre o destaque |
+|---|---|---|---|---|---|
+| A | Noite e coral | `#12141C` | `#C9CED6` | `#FF6B4A` | escuro `#111111` |
+| B | Lona, azul e amarelo | `#ECEAE7` | `#1B3A6B` | `#F5C518` | escuro `#111111` |
+| C | Marfim, nogueira e índigo | `#F2EFE8` | `#4A3326` | `#3D5AFE` | branco |
+| D | Clínico e verde-petróleo | `#F4F8F7` | `#17494D` | `#0F7A6C` | branco |
+| E | Creme, café e tomate | `#FBF5EC` | `#3B2418` | `#B83A1B` | branco |
+| F | Verde-noite e menta | `#0F1B17` | `#B7C9C1` | `#4ADE80` | escuro `#111111` |
+
+- O texto sobre o destaque, na tabela, passa o contraste AA (4,5:1).
+- Na paleta B, o amarelo quase some sobre a base: use-o só como **fundo** com texto escuro, nunca como texto ou borda fina.
+- A paleta é o começo. Os demais tokens (bordas, texto de apoio, estados e o outro tema) o agente deriva e confere.
+
+## 3. Detalhes de acabamento
+
+Servem para qualquer assunto. Marque os que quiser.
+
+- [ ] **Raio concêntrico:** raio de dentro = raio de fora menos o padding.
+- [ ] **Borda com transparência:** em vez de uma cor hexadecimal sólida, para se misturar com qualquer fundo.
+- [ ] **Paleta em OKLCH:** cores com o mesmo peso visual; em HSL, amarelo e azul "de mesma luminosidade" não parecem iguais.
+- [ ] **Gradiente em OKLCH:** `linear-gradient(in oklch, ...)` mantém a cor viva no meio do caminho.
+- [ ] **Ícone no peso da fonte:** a espessura do traço acompanha a do texto ao lado.
+- [ ] **Máscara com fade:** lista horizontal que continua esmaece na borda, sem corte seco (`mask-image`).
+- [ ] **Blur na troca de ícone:** um ícone vira o outro com um desfoque curto.
+- [ ] **Profundidade no modo escuro:** sombra quase some; use superfícies mais claras para o que está por cima.
+- [ ] **`dvh` no celular:** troque `100vh` por `100dvh`, que acompanha a barra do navegador.
+- [ ] **`multiply` em foto de fundo branco:** `mix-blend-mode: multiply` faz o branco sumir sobre fundo claro.
+
+## 4. Como usar com o agente
+
+Cole depois do prompt, trocando o que estiver entre colchetes:
+
+```
+Meu site é sobre [assunto]. Destas opções, quero: paleta [letra ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
+O que eu marquei como "sugira": me mostre 2 ou 3 opções com a sua recomendação antes de aplicar.
+```

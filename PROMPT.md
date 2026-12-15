@@ -3,6 +3,7 @@
 Copie o bloco abaixo e cole no seu agente de IA (Claude Code, Cursor, Codex...) ao começar um projeto.
 Preencha só o **briefing** (passo 1). O resto vale para qualquer projeto.
 Projeto que já existe? Vá direto ao passo 11.
+Quer escolher paleta, menu e acabamentos conforme o assunto do seu site? Veja o [`OPCOES.md`](./OPCOES.md).
 
 Arquivos de apoio: `starter/estilo-base.css` (tokens) e `scripts/checar-estilo.mjs` (verificador).
 
@@ -22,7 +23,8 @@ Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os comp
 - Formas de entrar (se houver login): [Google, Apple, Microsoft, GitHub, telefone, e-mail ou outra; escolha as que o produto vai usar]
 
 2) IDENTIDADE VISUAL (decida e registre no PADRAO-VISUAL.md)
-- Cor de destaque: UMA. Aparece só no elemento principal de cada tela; o resto é neutro.
+- Cor de destaque: UMA. Aparece só no elemento principal de cada tela; o resto é neutro. Se eu escolher uma paleta 60/30/10, a base e a secundária fazem o papel dos neutros.
+- Se eu não escolher paleta, menu ou acabamentos, sugira 2 ou 3 opções que combinem com o assunto do produto, com a sua recomendação.
 - Superfícies: borda sutil OU sombra suave. Elementos flutuantes (menu, popover, modal, gaveta) sempre com sombra.
 - Tipografia: até 2 famílias (mais 1 monoespaçada, opcional), com o motivo da escolha.
 - Tom do texto e idioma da interface: pt-BR.
