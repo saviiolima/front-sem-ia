@@ -56,7 +56,7 @@ A parte que mais evita retrabalho. O prompt traz ordens de tentativa para os pro
 
 ## O verificador
 
-`scripts/checar-estilo.mjs` aponta, por arquivo e linha: valores arbitrários de espaçamento e raio, tamanhos de fonte fora da escala, cores soltas, `transition: all`, `z-index` acima da escala, `<select>` e `<input type="date">` nativos, `<div>` clicável, imagem sem `alt`, `dark:` espalhado, foco removido, zoom da página bloqueado e mais.
+`scripts/checar-estilo.mjs` aponta, por arquivo e linha: valores arbitrários de espaçamento e raio, classes do Tailwind e valores de CSS (px ou rem) fora da escala, tamanhos de fonte fora da escala, cores soltas, `transition: all`, `z-index` acima da escala, `<select>` e `<input type="date">` nativos, `<div>` clicável, imagem sem `alt`, `dark:` espalhado, foco removido, zoom da página bloqueado e mais.
 
 ```bash
 node scripts/checar-estilo.mjs ./meu-projeto           # saída legível
@@ -72,7 +72,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.0 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.1 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 

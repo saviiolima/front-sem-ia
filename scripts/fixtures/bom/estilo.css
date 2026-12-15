@@ -9,3 +9,5 @@
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
 }
+.escala { margin: var(--space-2, 8px) 1rem; font-size: 0.875rem; border-radius: 0.75rem; }
+.fluido { padding: clamp(16px, 5vw, 48px) calc(100% - 13px); }

@@ -73,6 +73,21 @@ function paraPx(valor) {
   return Math.abs(m[2] === "rem" ? n * 16 : n);
 }
 
+// Tira var(), calc(), clamp()... (inclusive aninhados) e deixa só os valores soltos.
+// Assim "var(--space-2) 13px" continua acusando o 13px.
+function semFuncoes(valor) {
+  let atual = valor;
+  let antes;
+  do {
+    antes = atual;
+    atual = atual.replace(/[\w-]*\([^()]*\)/g, " ");
+  } while (atual !== antes);
+  return atual;
+}
+
+// Valor de uma declaração: para em ; } , ou fim de linha, mas aceita vírgula dentro de parênteses
+const VALOR_CSS = String.raw`((?:[^;}\n,()]|\((?:[^()\n]|\([^()\n]*\))*\))+)`;
+
 function varrerArquivo(caminho, rel) {
   const texto = readFileSync(caminho, "utf8");
   const linhas = texto.split("\n");
@@ -154,12 +169,22 @@ function varrerArquivo(caminho, rel) {
     A("AVISO", "dark-espalhado", linhaDe(inicios, usosDark[0].index), `"dark:" espalhado (${usosDark.length} usos neste arquivo)`, "redefina os tokens no tema escuro");
   }
 
+  // --- Tailwind: classes da escala padrão que caem fora da base 8 (p-3 = 12px, gap-5 = 20px) ---
+  achar(
+    /(?<![\w-])-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)-(\d+(?:\.\d+)?)(?![\w\/-]|\.\d)/g,
+    (m, l) => {
+      const px = parseFloat(m[1]) * 4;
+      if (!ESPACO.has(px)) {
+        A("ERRO", "espaco-fora-da-escala", l, `${m[0]} = ${px}px (fora da escala)`, "use 1, 2, 4, 6, 8, 12 ou 16 (4 a 64px)");
+      }
+    },
+  );
+
   // --- CSS / estilo ---
   achar(
-    /(?<![\w-])(padding|margin|gap|row-gap|column-gap)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?\s*:\s*([^;}\n,]+)/g,
+    new RegExp(String.raw`(?<![\w-])(padding|margin|gap|row-gap|column-gap)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?\s*:\s*` + VALOR_CSS, "g"),
     (m, l) => {
-      if (m[2].includes("(")) return; // calc/clamp/var: não avalia
-      for (const n of m[2].matchAll(/(-?\d*\.?\d+)(px|rem)/g)) {
+      for (const n of semFuncoes(m[2]).matchAll(/(-?\d*\.?\d+)(px|rem)/g)) {
         const px = Math.abs(parseFloat(n[1]) * (n[2] === "rem" ? 16 : 1));
         if (!ESPACO.has(px)) {
           A("ERRO", "espaco-fora-da-escala", l, `${m[1]}: ${m[2].trim()} (${px}px fora da escala)`, "use um token (4/8/16/24/32/48/64)");
@@ -170,11 +195,10 @@ function varrerArquivo(caminho, rel) {
   );
 
   achar(
-    /(?<![\w-])border(?:-(?:top|bottom)-(?:left|right))?-radius\s*:\s*([^;}\n,]+)/g,
+    new RegExp(String.raw`(?<![\w-])border(?:-(?:top|bottom)-(?:left|right))?-radius\s*:\s*` + VALOR_CSS, "g"),
     (m, l) => {
-      if (m[1].includes("(")) return;
-      for (const n of m[1].matchAll(/(-?\d*\.?\d+)px/g)) {
-        const px = parseFloat(n[1]);
+      for (const n of semFuncoes(m[1]).matchAll(/(-?\d*\.?\d+)(px|rem)/g)) {
+        const px = parseFloat(n[1]) * (n[2] === "rem" ? 16 : 1);
         if (!RAIO.has(px)) {
           A("ERRO", "raio-fora-da-escala", l, `border-radius: ${m[1].trim()} (${px}px fora da escala)`, "use 4/8/12/16/full");
           break;
@@ -183,10 +207,11 @@ function varrerArquivo(caminho, rel) {
     },
   );
 
-  achar(/(?<![\w-])font-size\s*:\s*(\d+(?:\.\d+)?)px/g, (m, l) => {
-    const px = parseFloat(m[1]);
-    if (px < 12) A("ERRO", "fonte-pequena", l, `font-size ${px}px (mínimo 12px)`, "use 12px (rótulos), 14px (apoio) ou 16px (texto corrido)");
-    else if (!TIPO.has(px)) A("AVISO", "fonte-fora-da-escala", l, `font-size ${px}px fora da escala`, "use 12/14/16/20/24/32/40");
+  achar(/(?<![\w-])font-size\s*:\s*(\d*\.?\d+)(px|rem)/g, (m, l) => {
+    const px = parseFloat(m[1]) * (m[2] === "rem" ? 16 : 1);
+    const lido = m[2] === "rem" ? `${m[1]}rem (${+px.toFixed(2)}px)` : `${px}px`;
+    if (px < 12) A("ERRO", "fonte-pequena", l, `font-size ${lido}, mínimo 12px`, "use 12px (rótulos), 14px (apoio) ou 16px (texto corrido)");
+    else if (!TIPO.has(px)) A("AVISO", "fonte-fora-da-escala", l, `font-size ${lido} fora da escala`, "use 12/14/16/20/24/32/40");
   });
 
   achar(/(?<![\w-])transition\s*:\s*all\b|(?<![\w-])transition-property\s*:\s*all\b/g, (m, l) =>
@@ -210,8 +235,8 @@ function varrerArquivo(caminho, rel) {
       A("ERRO", "select-nativo", l, "<select> nativo", "use um componente customizado acessível (Radix, shadcn/ui, Headless UI)"));
     achar(/type\s*=\s*\{?\s*["'`](?:date|time|datetime-local)["'`]/g, (m, l) =>
       A("ERRO", "data-nativo", l, "input de data/hora nativo", "use um seletor customizado (react-day-picker, shadcn/ui Calendar)"));
-    achar(/<(?:div|span)\b[^>]*?\bonClick\s*=/g, (m, l) =>
-      A("ERRO", "div-clicavel", l, "elemento não semântico com onClick", "use <button> ou <a>"));
+    achar(/<(?:div|span)\b[^>]*?\bon[Cc]lick\s*=/g, (m, l) =>
+      A("ERRO", "div-clicavel", l, "elemento não semântico com clique", "use <button> ou <a>"));
     achar(/<img\b(?![^>]*\balt\s*=)[^>]*>/gi, (m, l) =>
       A("ERRO", "img-sem-alt", l, "<img> sem alt", "descreva a imagem (ou alt=\"\" se for decorativa)"));
     achar(/<img\b(?=[^>]*\balt\s*=)(?![^>]*\bwidth\s*=)[^>]*>/gi, (m, l) =>
