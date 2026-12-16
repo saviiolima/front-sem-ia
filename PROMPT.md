@@ -115,6 +115,17 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Lei de Fitts: a ação principal é grande e fica perto. Lei de Hick: menos opções por vez.
 - Destaque o diferente (efeito Von Restorff): só a opção recomendada.
 - Pico e fim: capriche no momento principal e na tela de conclusão.
+5.11 Celular (desenhe primeiro em 360px e depois amplie)
+- Zona do polegar: a ação principal fica embaixo, fixa se a tela rolar; ações destrutivas ficam longe dela.
+- Áreas seguras: use viewport-fit=cover e env(safe-area-inset-*) nas barras fixas, folhas e botões do rodapé.
+- Altura de tela: 100dvh no lugar de 100vh (100svh quando o bloco não pode mudar de tamanho ao rolar).
+- Teclado: type, inputmode, autocomplete e enterkeyhint certos em cada campo (e-mail, telefone, número, código). Com o teclado aberto, o campo em foco e o botão de enviar continuam visíveis.
+- Nada depende de hover: o que aparece ao passar o mouse precisa estar visível ou abrir com toque. Efeitos de hover só dentro de @media (hover: hover).
+- Toque: alvos de 44px com pelo menos 8px entre eles, resposta visual ao pressionar e touch-action: manipulation nos controles.
+- Folha de baixo no lugar de modal, com overscroll-behavior: contain para a página atrás não rolar junto.
+- Formulário longo vira etapas curtas, sem perder o que já foi digitado.
+- Imagens no tamanho da tela (srcset e sizes), com loading="lazy" abaixo da primeira dobra; a imagem principal carrega sem lazy.
+- Aumentar o texto do sistema não quebra o layout; a tela também funciona deitada.
 
 6) MÍNIMOS
 - Texto corrido de 16px; nada abaixo de 12px.
@@ -144,6 +155,12 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
   1) versão compacta (células de 32px); 2) gaveta ou modal de largura total; 3) se o alvo ficar menor que 44px, ofereça também entrada digitada.
 - SE a gaveta lateral não couber no mobile:
   ela vira folha de baixo.
+- SE o teclado cobrir o campo ou o botão:
+  1) deixe o conteúdo rolar até o campo em foco; 2) prenda o botão no rodapé da área visível; 3) divida o formulário em etapas.
+- SE uma barra fixa ficar atrás da barra do sistema:
+  1) some env(safe-area-inset-bottom) ao padding; 2) confira viewport-fit=cover.
+- SE o celular engasgar:
+  1) reduza o peso das imagens; 2) tire desfoques grandes e animações de layout; 3) adie o que está fora da tela.
 - SE o componente customizado (select, data, menu) não existir na stack:
   1) instale o componente base acessível (Radix, shadcn/ui, Headless UI, react-day-picker); 2) se não puder adicionar dependência, PERGUNTE antes; 3) último recurso: controle nativo com estilo completo (borda, raio, altura, ícone, foco) e o comentário "exceção: motivo". Nunca deixe o nativo cru em silêncio.
 - SE um valor fora da escala parecer necessário:
@@ -184,7 +201,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 10) CONFERÊNCIA (em toda tarefa que mexe em tela)
 - Crie um verificador simples, sem dependências externas, que acuse os itens de código do passo 8 e rode junto com o build e o lint. ERRO bloqueia; AVISO pede conserto ou um comentário "exceção: motivo". (Pode usar scripts/checar-estilo.mjs deste repositório.)
 - Com navegador disponível: confira 360, 768 e 1280px, nos modos claro e escuro. Procure rolagem horizontal, texto pequeno, contraste baixo, alvo de toque abaixo de 44px, imagem sem dimensão e mais de um elemento em destaque cheio por tela.
-- Perguntas finais: dá para reconhecer o produto só pelo visual? A ação principal aparece sem rolar em 360x640? O modo escuro foi desenhado ou só invertido? Telas de assuntos diferentes têm formatos diferentes?
+- Perguntas finais: dá para reconhecer o produto só pelo visual? A ação principal aparece sem rolar em 360x640? No celular, com o teclado aberto, dá para terminar a tarefa? Algo só funciona com mouse? Se não houver aparelho real, diga que testou só pela simulação. O modo escuro foi desenhado ou só invertido? Telas de assuntos diferentes têm formatos diferentes?
 - Só diga que terminou depois de corrigir o que apareceu e repetir a conferência.
 
 11) PROJETO QUE JÁ EXISTE (auditoria)

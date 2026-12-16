@@ -80,6 +80,9 @@
 
   /* alvos e controles */
   --target: 44px; /* alvo de toque mínimo */
+  /* áreas seguras do celular: exigem viewport-fit=cover no <meta name="viewport"> */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --control-sm: 32px;
   --control-md: 40px;
   --control-lg: 48px;
@@ -244,6 +247,20 @@ textarea {
   textarea {
     font-size: 16px;
   }
+}
+
+/* toque: sem atraso no duplo toque e sem rolar a página atrás da folha */
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.sheet {
+  overscroll-behavior: contain;
+  padding-bottom: calc(var(--space-3) + var(--safe-bottom));
 }
 
 /*

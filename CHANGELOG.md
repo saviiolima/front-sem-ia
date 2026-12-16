@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0] - 2026-12-15
+
+- Passo 5.11 do prompt: regras para celular (polegar, áreas seguras, teclado, toque, imagens).
+- Plano B e conferência com os casos de celular.
+- `estilo-base.css`: tokens de área segura e base de toque.
+
 ## [1.4.0] - 2026-12-15
 
 - `OPCOES.md`: mais três assuntos de site e ideias de página, catálogo e movimento por gatilho.

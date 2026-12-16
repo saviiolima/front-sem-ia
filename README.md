@@ -43,6 +43,7 @@ Projeto que já existe? Use o **passo 11 (auditoria)** do prompt: ele lista o qu
 - **Menus, dropdowns e selects** customizados e acessíveis. **Calendário e seletor de data** no padrão do projeto, em pt-BR. Nada de controle nativo "cru".
 - **Uma cor de destaque** por projeto e um **elemento central** para cada tela, com o motivo escrito.
 - **Navegação, login e movimento**: padrões de barra de menu, login com os provedores que você escolher e animações com função.
+- **Celular**: zona do polegar, áreas seguras, teclado, toque e imagens.
 - **Mínimos**: texto de 16px, contraste AA, alvo de toque de 44px, 360px sem rolagem horizontal, foco visível e `prefers-reduced-motion`.
 
 ## Plano B: "se X não der certo, faça Y"
@@ -74,7 +75,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.4 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.5 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 
