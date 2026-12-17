@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.7.0] - 2026-12-17
+
+- Passo 2 do prompt: quando a pessoa traz uma cor, o agente deriva as outras (com a conta), confere o contraste e oferece alternativas.
+- Passo 5.10 do prompt: o agente oferece opções de microinteração quando a pessoa pedir.
+
 ## [1.6.0] - 2026-12-17
 
 - `OPCOES.md`: receita para derivar a paleta a partir de uma cor (ângulo áureo) e microinterações de controles.

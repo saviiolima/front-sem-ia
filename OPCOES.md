@@ -52,6 +52,7 @@ Já tem a cor principal da marca? Dá para derivar o resto dela em HSB (matiz, s
 
 - É um ponto de partida, não garantia: em algumas cores o destaque fica parecido com a principal (contraste de 1,3:1 em teste). Confira o contraste AA e ajuste o matiz ou o brilho.
 - Escolha qual das quatro cores vira base (60%), secundária (30%) e destaque (10%).
+- Peça direto ao agente: "minha cor principal é #003BB2; derive as outras e me mostre o contraste".
 
 ## 3. Detalhes de acabamento
 

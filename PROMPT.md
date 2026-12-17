@@ -25,6 +25,11 @@ Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os comp
 2) IDENTIDADE VISUAL (decida e registre no PADRAO-VISUAL.md)
 - Cor de destaque: UMA. Aparece só no elemento principal de cada tela; o resto é neutro. Se eu escolher uma paleta 60/30/10, a base e a secundária fazem o papel dos neutros.
 - Se eu não escolher paleta, menu ou acabamentos, sugira 2 ou 3 opções que combinem com o assunto do produto, com a sua recomendação.
+- Se eu disser uma cor que quero usar, ela é a PRINCIPAL. Derive as outras em HSB e me mostre as quatro, com o contraste de cada par:
+  destaque = matiz menos 137,5° (ângulo áureo) e brilho mais 25 pontos;
+  claro = mesmo matiz, saturação x 0,382 e brilho 81%;
+  escuro = mesmo matiz e brilho x 0,382.
+  Confira o contraste AA. Se o destaque ficar parecido com a principal ou reprovar, ajuste o matiz ou o brilho e me ofereça 2 alternativas. Explique a conta em uma linha, para eu repetir sozinho. Pergunte qual cor vira base (60%), secundária (30%) e destaque (10%).
 - Superfícies: borda sutil OU sombra suave. Elementos flutuantes (menu, popover, modal, gaveta) sempre com sombra.
 - Tipografia: até 2 famílias (mais 1 monoespaçada, opcional), com o motivo da escolha.
 - Tom do texto e idioma da interface: pt-BR.
@@ -99,6 +104,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Política de privacidade e termos de uso continuam visíveis.
 - Marque com a etiqueta "Último usado" a forma de entrada usada da última vez neste aparelho.
 5.10 Movimento e resposta (use onde ajuda a entender; nunca de enfeite)
+- Se eu pedir animação ou microinteração, ou perguntar o que dá para fazer: ofereça de 3 a 5 opções para aquela tela (do OPCOES.md, se estiver disponível), com a sua recomendação, e aplique só as que eu escolher.
 - Número que muda: os dígitos rolam, não pulam.
 - Listas: entrada em sequência curta, um item após o outro.
 - Continuidade: o card tocado cresce e vira a tela (elemento compartilhado); o menu nasce de onde foi tocado; o botão se transforma, sem troca seca.
