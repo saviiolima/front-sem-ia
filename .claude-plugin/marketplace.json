@@ -1,0 +1,11 @@
+{
+  "name": "sem-cara-de-ia",
+  "owner": { "name": "Sávio Lima" },
+  "plugins": [
+    {
+      "name": "sem-cara-de-ia",
+      "source": "./",
+      "description": "Cria e audita interfaces com direção própria: norte do projeto, opções por assunto, tokens, verificador."
+    }
+  ]
+}

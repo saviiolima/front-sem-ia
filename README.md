@@ -25,12 +25,26 @@ node scripts/checar-estilo.mjs ./meu-projeto
 
 Projeto que já existe? Use o **passo 11 (auditoria)** do prompt: ele lista o que está fora do padrão por ordem de gravidade e pede seu OK antes de mudar muito o layout.
 
+## Instalar como skill do Claude Code
+
+Em vez de colar o prompt, instale uma vez e use sempre. No Claude Code:
+
+```
+/plugin marketplace add saviiolima/sem-cara-de-ia
+/plugin install sem-cara-de-ia@sem-cara-de-ia
+```
+
+Depois, chame `/sem-cara-de-ia:sem-cara-de-ia` (ou peça para criar ou auditar uma tela, e o Claude usa a skill sozinho). A skill lê o `PROMPT.md`, o `OPCOES.md`, o estilo base e o verificador direto da instalação, então não há cópia para ficar velha.
+
+**Atualizar:** o plugin não tem `version` fixa, então cada commit novo neste repositório conta como atualização. Quem instalou recebe com `/plugin marketplace update sem-cara-de-ia` e `/reload-plugins`, ou liga a atualização automática do marketplace em `/plugin` e depois em Marketplaces. A atualização automática vem desligada por padrão em marketplaces de terceiros.
+
 ## O que tem aqui
 
 | Arquivo | Para quê |
 |---|---|
 | [`PROMPT.md`](./PROMPT.md) | O prompt completo: briefing, identidade visual, tokens, layout, componentes, mínimos, Plano B, sinais de interface genérica, registro, conferência e auditoria. |
 | [`OPCOES.md`](./OPCOES.md) | Cardápio por assunto do site: paletas 60/30/10, menu, movimento e detalhes de acabamento, para escolher. |
+| [`skills/sem-cara-de-ia/SKILL.md`](./skills/sem-cara-de-ia/SKILL.md) | A skill do Claude Code. Só aponta para os outros arquivos, sem duplicar. |
 | [`starter/estilo-base.css`](./starter/estilo-base.css) | Tokens iniciais: espaçamento, raios, tipografia, cores por papel, sombras, camadas e movimento. Tema claro, escuro e `prefers-reduced-motion`. |
 | [`starter/PADRAO-VISUAL.md`](./starter/PADRAO-VISUAL.md) | Modelo do arquivo que o agente mantém no seu projeto, para o próximo agente seguir o mesmo sistema. |
 | [`starter/CLAUDE-trecho.md`](./starter/CLAUDE-trecho.md) | Trecho curto para o `CLAUDE.md` ou `AGENTS.md`, que reforça as regras em toda sessão. |
@@ -75,7 +89,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.10 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.11 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 

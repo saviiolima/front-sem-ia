@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.11.0] - 2026-12-17
+
+- O repositório vira um plugin do Claude Code, com a skill `sem-cara-de-ia` (`.claude-plugin/` e `skills/`). A skill lê os arquivos do próprio repositório, então não duplica nada.
+- Sem `version` no plugin: cada commit novo é uma atualização para quem instalou.
+
 ## [1.10.0] - 2026-12-17
 
 - O projeto passa a se chamar `sem-cara-de-ia` (antes `front-sem-ia`): o escopo foi além do front.

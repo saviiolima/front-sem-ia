@@ -1,0 +1,8 @@
+{
+  "name": "sem-cara-de-ia",
+  "description": "Skill para agentes de IA criarem e auditarem sites e produtos digitais com direção própria: prompt, opções por assunto, estilo base e verificador.",
+  "author": { "name": "Sávio Lima" },
+  "homepage": "https://github.com/saviiolima/sem-cara-de-ia",
+  "repository": "https://github.com/saviiolima/sem-cara-de-ia",
+  "license": "MIT"
+}
