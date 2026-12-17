@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /*
- * sem-cara-de-ia · verificador de estilo (sem dependências)
+ * sem-cara-de-ia · verificador de estilo e de bastidores (sem dependências)
  *
  * Uso:
  *   node scripts/checar-estilo.mjs <pasta> [--json] [--ignorar=pasta1,pasta2]
  *
  * Só LÊ arquivos: não escreve nada e não usa rede.
+ * Bastidores: procura, só pelo texto, segredos escritos no código e alguns descuidos
+ * comuns de servidor. Nunca imprime o valor de um segredo. Não é revisão de segurança.
  * Sai com código 1 se houver ERRO (serve para CI). AVISO não falha, mas pede
  * conserto ou um comentário "exceção: motivo" na mesma linha ou na linha de cima.
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, extname, basename } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, extname, basename, dirname, resolve } from "node:path";
 
 const args = process.argv.slice(2);
 const json = args.includes("--json");
@@ -28,6 +30,15 @@ const EXT = new Set([".css", ".scss", ".html", ".htm", ".js", ".jsx", ".ts", ".t
 const EXT_MARCACAO = new Set([".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte", ".astro", ".mdx"]);
 const ARQ_TOKENS = /(tokens?|theme|variables|globals?|colors?|estilo-base|tailwind\.config)\.[a-z]+$/i;
 const TAMANHO_MAX = 1_500_000;
+
+// Bastidores: arquivos em que se procuram segredos e descuidos de servidor
+const EXT_SERVIDOR = new Set([
+  ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".astro",
+  ".py", ".php", ".rb", ".go", ".java", ".cs", ".json", ".yml", ".yaml", ".toml",
+]);
+const ARQ_TRAVA = /(?:^|[-.])lock\.json$|^yarn\.lock$|^pnpm-lock/i;
+const ARQ_ENV = /^\.env(?:\..+)?$/i;
+const ARQ_ENV_MODELO = /\.(?:example|sample|template|dist|exemplo)$/i;
 
 // Escalas permitidas (px)
 const ESPACO = new Set([0, 4, 8, 16, 24, 32, 48, 64, 96]);
@@ -290,15 +301,125 @@ function varrerArquivo(caminho, rel) {
   }
 }
 
+// Segredos com formato conhecido: [nome, expressão, nível]
+const SEGREDOS = [
+  ["chave de acesso da AWS", /(?<![A-Z0-9])AKIA[0-9A-Z]{16}(?![A-Z0-9])/g, "ERRO"],
+  ["chave secreta do Stripe", /(?<!\w)[sr]k_live_[0-9a-zA-Z]{16,}/g, "ERRO"],
+  ["token do GitHub", /(?<!\w)(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})/g, "ERRO"],
+  ["token do Slack", /(?<!\w)xox[baprs]-[A-Za-z0-9-]{10,}/g, "ERRO"],
+  ["chave de API de IA (sk-...)", /(?<![\w-])sk-(?:ant-|proj-)?[A-Za-z0-9_-]{32,}/g, "ERRO"],
+  ["chave privada", /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY(?: BLOCK)?-----/g, "ERRO"],
+  ["chave de API do Google (as de Firebase para web são públicas: confira as restrições)", /(?<![\w-])AIza[0-9A-Za-z_-]{35}(?![\w-])/g, "AVISO"],
+];
+const NOMES_SEGREDO = "password|passwd|senha|secret|api[_-]?key|apikey|access[_-]?key|auth[_-]?token|private[_-]?key|client[_-]?secret|token";
+const RE_ATRIBUICAO = new RegExp(String.raw`[\w-]*(?:${NOMES_SEGREDO})["']?\s*(?:=|:)\s*["'\x60]([^"'\x60\s]{8,})["'\x60]`, "gi");
+const RE_PLACEHOLDER = /^(?:x+|\*+|\.+|your[_-]|seu[_-]|<|\$\{|\{\{|\{|%|change[_-]?me|example|exemplo|placeholder|senha|password|secret|token|test|dummy|todo|process\.env|env\.|import\.meta)/i;
+const mascarar = (v) => `${v.slice(0, 4)}…`;
+
+// o .gitignore (desta pasta ou das de cima, até a raiz do repositório) cobre este arquivo?
+function gitignoreCobre(arquivo) {
+  const nome = basename(arquivo);
+  let dir = dirname(resolve(arquivo));
+  for (let i = 0; i < 6; i++) {
+    let conteudo = null;
+    try { conteudo = readFileSync(join(dir, ".gitignore"), "utf8"); } catch { /* sem .gitignore aqui */ }
+    if (conteudo !== null) {
+      for (let linha of conteudo.split(/\r?\n/)) {
+        linha = linha.trim().replace(/^\//, "");
+        if (!linha || linha.startsWith("#") || linha.startsWith("!") || linha.includes("/")) continue;
+        const re = new RegExp("^" + linha.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]") + "$");
+        if (re.test(nome)) return true;
+      }
+    }
+    if (existsSync(join(dir, ".git"))) break;
+    const pai = dirname(dir);
+    if (pai === dir) break;
+    dir = pai;
+  }
+  return false;
+}
+
+function varrerServidor(caminho, rel) {
+  const texto = readFileSync(caminho, "utf8");
+  const linhas = texto.split("\n");
+  const inicios = indiceDeLinhas(texto);
+  const achar = (re, fn) => {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(texto))) {
+      fn(m, linhaDe(inicios, m.index));
+      if (m[0].length === 0) re.lastIndex++;
+    }
+  };
+  const A = (nivel, regra, linha, msg, dica) => add(nivel, regra, rel, linha, msg, dica, linhas);
+
+  for (const [nome, re, nivel] of SEGREDOS) {
+    achar(re, (m, l) =>
+      A(nivel, "segredo-no-codigo", l, `${nome} escrita no código (${mascarar(m[0])})`, "tire do código, guarde em variável de ambiente e, se já foi publicada, troque a chave"));
+  }
+
+  achar(RE_ATRIBUICAO, (m, l) => {
+    const valor = m[1];
+    if (RE_PLACEHOLDER.test(valor) || valor.includes("${")) return;
+    if (!/[0-9A-Z]|[^\w-]/.test(valor)) return; // só minúsculas e hífen: parece nome, não senha
+    A("AVISO", "senha-no-codigo", l, `possível segredo escrito no código (${mascarar(valor)})`, "leia de variável de ambiente; se for só exemplo, escreva \"exceção: motivo\" na linha");
+  });
+
+  achar(/(?<![\w-])(?:NEXT_PUBLIC|NUXT_PUBLIC|GATSBY|VITE|REACT_APP|EXPO_PUBLIC|PUBLIC)_[A-Z0-9_]*(?:SECRET|SERVICE_ROLE|PRIVATE_KEY)[A-Z0-9_]*/g, (m, l) =>
+    A("ERRO", "segredo-exposto-no-navegador", l, `${m[0]}: variável com prefixo público é enviada ao navegador`, "segredo só no servidor, sem o prefixo público"));
+
+  achar(/jwt\.(?:sign|verify)\(\s*[^,()\n]+,\s*["'\x60][^"'\x60\n]+["'\x60]/g, (m, l) =>
+    A("AVISO", "jwt-segredo-escrito", l, "segredo do token (JWT) escrito no código", "leia o segredo de uma variável de ambiente"));
+
+  achar(/Access-Control-Allow-Origin["']?\s*[:,]\s*["'\x60]\*["'\x60]/gi, (m, l) =>
+    A("AVISO", "cors-aberto", l, "CORS aberto para qualquer site (*)", "liste só os endereços do seu site; aberto só vale para API pública e sem login"));
+  if (/cors/i.test(texto)) {
+    achar(/(?<![\w-])origin\s*:\s*(?:["'\x60]\*["'\x60]|true)(?![\w-])/g, (m, l) =>
+      A("AVISO", "cors-aberto", l, "CORS aberto para qualquer site", "liste só os endereços do seu site"));
+  }
+
+  achar(/\.(?:send|json|end)\(\s*(?:[^()\n]*[^\w.])?(?:err|error|e|ex)\.stack\b/g, (m, l) =>
+    A("AVISO", "erro-vaza-detalhe", l, "envia o rastro do erro (stack) para quem chamou", "mostre uma mensagem simples e guarde o detalhe só no registro do servidor"));
+  achar(/\b(?:res|response|reply)\s*\.\s*(?:status\([^)]*\)\s*\.\s*)?(?:send|json)\(\s*(?:err|error|ex)\s*\)/g, (m, l) =>
+    A("AVISO", "erro-vaza-detalhe", l, "envia o objeto de erro inteiro para quem chamou", "mostre uma mensagem simples e guarde o detalhe só no registro do servidor"));
+
+  achar(/\b(?:query|execute|exec|raw|queryRawUnsafe|executeRawUnsafe)\s*\(\s*\x60[^\x60]{0,600}?\b(?:select|insert|update|delete)\b[^\x60]{0,600}?\$\{/gi, (m, l) =>
+    A("AVISO", "sql-montado-com-texto", l, "consulta SQL montada com texto interpolado", "use parâmetros (?, $1) em vez de colar valores na consulta"));
+  achar(/\b(?:query|execute)\s*\(\s*f["'][^"'\n]*\b(?:select|insert|update|delete)\b[^"'\n]*\{/gi, (m, l) =>
+    A("AVISO", "sql-montado-com-texto", l, "consulta SQL montada com f-string", "use parâmetros em vez de colar valores na consulta"));
+  achar(/\b(?:select|insert into|update|delete from)\b[^;\n"']*["']\s*\+\s*(?:req|request|params|body|input|user|id)\b/gi, (m, l) =>
+    A("AVISO", "sql-montado-com-texto", l, "consulta SQL montada somando texto", "use parâmetros em vez de colar valores na consulta"));
+
+  achar(/\b(?:res|response|reply)\.(?:cookie|setCookie)\s*\(/g, (m, l) => {
+    if (!/httpOnly/i.test(texto.slice(m.index, m.index + 300)))
+      A("AVISO", "cookie-sem-protecao", l, "cookie sem httpOnly", "defina httpOnly, secure e sameSite em cookies de sessão");
+  });
+}
+
 function andar(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.isSymbolicLink()) continue;
     const caminho = join(dir, e.name);
     if (e.isDirectory()) {
       if (!IGNORAR.has(e.name)) andar(caminho);
-    } else if (e.isFile() && EXT.has(extname(e.name).toLowerCase()) && !/\.min\./.test(e.name)) {
+    } else if (e.isFile() && ARQ_ENV.test(e.name) && !ARQ_ENV_MODELO.test(e.name)) {
+      // só olha o NOME: o conteúdo de um .env nunca é lido nem impresso
+      if (!gitignoreCobre(caminho)) {
+        achados.push({
+          nivel: "ERRO", regra: "env-no-repositorio", arquivo: relative(pasta, caminho) || e.name, linha: 0,
+          msg: `${e.name} existe e nenhum .gitignore o cobre (pode ir para o repositório)`,
+          dica: "coloque .env* no .gitignore e crie um .env.example só com os nomes das variáveis",
+        });
+      }
+    } else if (e.isFile() && !/\.min\./.test(e.name)) {
+      const ext = extname(e.name).toLowerCase();
+      const codigo = EXT.has(ext);
+      const servidor = EXT_SERVIDOR.has(ext) && !ARQ_TRAVA.test(e.name);
+      if (!codigo && !servidor) continue;
       if (statSync(caminho).size > TAMANHO_MAX) continue;
-      varrerArquivo(caminho, relative(pasta, caminho) || e.name);
+      const rel = relative(pasta, caminho) || e.name;
+      if (codigo) varrerArquivo(caminho, rel);
+      if (servidor) varrerServidor(caminho, rel);
     }
   }
 }
@@ -328,7 +449,7 @@ if (json) {
     console.log(`${a.nivel.padEnd(5)} [${a.regra}] ${onde}  ${a.msg}${a.dica ? `\n        -> ${a.dica}` : ""}`);
   }
   console.log(`\n${erros.length} erro(s), ${avisos.length} aviso(s).`);
-  if (!achados.length) console.log("Nada encontrado. Isto não substitui olhar a tela no navegador.");
+  if (!achados.length) console.log("Nada encontrado. Isto não substitui olhar a tela no navegador, nem uma revisão de segurança.");
 }
 
 process.exit(erros.length ? 1 : 0);

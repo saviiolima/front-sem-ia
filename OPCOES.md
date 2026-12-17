@@ -293,11 +293,37 @@ Confira em cada site a licença e se ele continua no ar; eu não verifiquei isso
 - `font-display: swap` e uma fonte de reserva parecida, para a página não "pular" quando a fonte chega.
 - Em app, a fonte do próprio sistema costuma ser a melhor escolha; fonte própria só quando a marca pede.
 
-## 10. Como usar com o agente
+## 10. Bastidores (servidor, dados, login e pagamento)
+
+Só se o seu produto precisa de mais que páginas. Para login, pagamento e e-mail, um serviço pronto e conhecido costuma ser mais seguro e mais barato que código próprio. Os nomes abaixo são exemplos, não indicação paga: confira preços, regras e se ainda existem antes de escolher.
+
+| Preciso de... | Opções | Cuidado |
+|---|---|---|
+| Só receber contatos | A) botão de WhatsApp ou e-mail com a mensagem pronta (sem servidor); B) serviço de formulário pronto; C) função pequena no servidor que envia o e-mail | proteção contra robô e limite de envios; para site simples, A ou B |
+| Login e contas | A) login social (Google, Apple e outros) por um provedor; B) link ou código enviado por e-mail; C) e-mail e senha por serviço de autenticação | nunca escreva o seu próprio sistema de senha; pense na recuperação de conta |
+| Guardar dados (cadastro, pedidos, agenda) | A) banco gerenciado com autenticação embutida (por exemplo, Supabase ou Firebase); B) banco no seu próprio servidor | regras de quem vê o quê, backup e restauração testada |
+| Pagamento | A) página de pagamento hospedada pelo provedor (por exemplo, Mercado Pago, Stripe ou Asaas); B) componente do provedor dentro do seu site | nunca toque no número do cartão; confirme pelo aviso assinado do provedor (webhook) |
+| Enviar e-mail do sistema | serviço de envio de e-mail, com o domínio configurado (SPF, DKIM e DMARC) | sem isso, cai em spam |
+| Arquivos enviados | armazenamento de arquivos do próprio serviço | limite de tipo e tamanho; nunca executar o arquivo |
+| Agendamento | agenda pronta embutida no site | confirmação clara e lembrete |
+
+**Mínimos para qualquer opção** (o passo 5.14 do prompt detalha): segredos fora do código, validação no servidor, quem pode ver o quê, erro sem detalhe técnico na tela, limite de tentativas, backup e cuidado com dados pessoais (LGPD).
+
+**O que o verificador pega e o que não pega**
+
+| Pega (lendo o texto) | Não pega |
+|---|---|
+| chave ou senha escrita no código; `.env` fora do `.gitignore`; segredo em variável com prefixo público; CORS aberto; erro técnico enviado ao navegador; SQL montado com texto; cookie sem proteção | se o servidor está de fato seguro, quem pode ver o quê, se a validação existe, se há backup, se a configuração na hospedagem está certa |
+
+"Nada encontrado" quer dizer só isso: nada encontrado pelo texto. Para um produto com dados de pessoas ou pagamento, vale uma revisão de segurança de quem entende.
+
+**Se o agente achar uma chave no código:** a chave deve ser trocada no serviço de origem, mesmo depois de removida do código, porque ela continua no histórico do git.
+
+## 11. Como usar com o agente
 
 Cole depois do prompt, trocando o que estiver entre colchetes:
 
 ```
-Meu site é sobre [assunto] e precisa gerar [contato, venda, agendamento...]. Destas opções, quero: paleta [letra, minha cor ou "sugira"], estilo [nome ou "sugira"], fonte [par ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
+Meu site é sobre [assunto] e precisa gerar [contato, venda, agendamento...]. Destas opções, quero: paleta [letra, minha cor ou "sugira"], estilo [nome ou "sugira"], fonte [par ou "sugira"], menu [número ou "sugira"], bastidores [opção da seção 10 ou "não preciso"], e os detalhes [lista].
 O que eu marquei como "sugira": me mostre 2 ou 3 opções com a sua recomendação antes de aplicar.
 ```

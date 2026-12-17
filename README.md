@@ -144,6 +144,7 @@ Em vez de colar o prompt, instale uma vez e use sempre. No Claude Code:
 - **Menus, dropdowns e selects** customizados e acessíveis. **Calendário e seletor de data** no padrão do projeto, em pt-BR. Nada de controle nativo "cru".
 - **Uma cor de destaque** por projeto e um **elemento central** para cada tela, com o motivo escrito.
 - **Navegação, login e movimento**: padrões de barra de menu, login com os provedores que você escolher e animações com função.
+- **Bastidores**: para quem tem servidor, login, dados ou pagamento: o que perguntar, mínimos de segurança em linguagem simples, opções por necessidade e um verificador que acha segredos escritos no código.
 - **Fontes**: pares por assunto, onde encontrar (Google Fonts e outras), como escolher e como carregar sem a página pular.
 - **Celular e app**: zona do polegar, áreas seguras, teclado e toque na web; webapp instalável (PWA); e regras gerais de app nativo (iPhone e Android).
 - **Mínimos**: texto de 16px, contraste AA, alvo de toque de 44px, 360px sem rolagem horizontal, foco visível e `prefers-reduced-motion`.
@@ -163,6 +164,8 @@ A parte que mais evita retrabalho. O prompt traz ordens de tentativa para os pro
 
 `scripts/checar-estilo.mjs` aponta, por arquivo e linha: valores arbitrários de espaçamento e raio, classes do Tailwind e valores de CSS (px ou rem) fora da escala, tamanhos de fonte fora da escala, cores soltas, `transition: all`, `z-index` acima da escala, `<select>` e `<input type="date">` nativos, `<div>` clicável, imagem sem `alt`, `dark:` espalhado, foco removido, zoom da página bloqueado e mais.
 
+Nos **bastidores**, também lendo só o texto: chave ou senha escrita no código (AWS, Stripe, GitHub, chave privada e outras de formato conhecido), `.env` que nenhum `.gitignore` cobre, segredo em variável com prefixo público, CORS aberto, erro técnico enviado ao navegador, SQL montado com texto e cookie sem proteção. Ele nunca imprime o valor de um segredo e nunca lê o conteúdo de um `.env`.
+
 ```bash
 node scripts/checar-estilo.mjs ./meu-projeto           # saída legível
 node scripts/checar-estilo.mjs ./meu-projeto --json    # para outro agente ou CI ler
@@ -173,11 +176,11 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 - Exceção real? Comente `exceção: motivo` na mesma linha ou na de cima e ela é ignorada.
 - Testes: `npm run teste` (roda nas fixtures em `scripts/fixtures/`). Requer Node 18 ou mais novo.
 
-**Limites:** é uma análise de texto, não renderiza nada. Ela não vê contraste real, rolagem horizontal nem alvo de toque. Isso só se confere no navegador (360, 768 e 1280 px, claro e escuro), como manda o passo 10 do prompt.
+**Limites:** é uma análise de texto, não renderiza nada. Ela não vê contraste real, rolagem horizontal nem alvo de toque. Isso só se confere no navegador (360, 768 e 1280 px, claro e escuro), como manda o passo 10 do prompt. Nos bastidores, "nada encontrado" não quer dizer que o servidor está seguro: ele não vê permissões, validação nem configuração da hospedagem, e não substitui uma revisão de segurança.
 
 ## Estado do projeto
 
-É a v1.17 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.18 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.18.0] - 2026-12-17
+
+- Prompt: pergunta de servidor e dados no briefing; passo 5.14 (bastidores) com segredos, validação, permissões, login, banco, pagamento, erros, abuso, arquivos, LGPD e dependências; três casos novos no Plano B; sinais genéricos e conferência de bastidores; na auditoria, segredo no código vem primeiro.
+- `OPCOES.md`, seção 10 "Bastidores": opções por necessidade (contato, login, dados, pagamento, e-mail, arquivos, agenda) e o que o verificador pega e não pega.
+- Verificador: 9 regras novas lendo só o texto (segredo de formato conhecido, senha escrita no código, `.env` fora do `.gitignore`, segredo em variável pública, CORS aberto, erro técnico enviado ao navegador, SQL montado com texto, cookie sem proteção, segredo do JWT no código). Nunca imprime o valor de um segredo e nunca lê o conteúdo de um `.env`.
+- Testes: os casos de bastidores são montados em pasta temporária, com os "segredos" fabricados em pedaços, para o repositório não ter texto com cara de chave.
+- A regra "não altere lógica nem banco" agora vale ao ajustar o visual; bastidores só com pedido.
+
 ## [1.17.0] - 2026-12-17
 
 - `OPCOES.md`, seção 7: virou "Antes de entregar e depois de publicar", com blocos de arquivos e rastreamento, cada página, velocidade e estabilidade, limpeza e pós-publicação (de 10 para cerca de 30 itens).

@@ -25,6 +25,7 @@ Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os comp
 - Público e dispositivo: [quem usa, em que aparelho, com que pressa]
 - Tarefa principal do usuário: [o que ele veio fazer]
 - Dados reais disponíveis: [números, textos e imagens que existem de verdade; o que não existir não se inventa]
+- Servidor e dados (se houver): [precisa de login, banco de dados, pagamento, envio de e-mail ou arquivos enviados? onde vai hospedar? já existe servidor?]
 - Formas de entrar (se houver login): [Google, Apple, Microsoft, GitHub, telefone, e-mail ou outra; escolha as que o produto vai usar]
 
 2) IDENTIDADE VISUAL (decida e registre no PADRAO-VISUAL.md)
@@ -165,6 +166,21 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Primeira abertura: tela de abertura rápida e sem texto longo, sem tutorial obrigatório; o login só aparece quando for preciso.
 - Regras das lojas (confira a versão vigente antes de publicar): quem oferece login por Google ou outro provedor social costuma precisar oferecer também uma opção equivalente em privacidade (como Entrar com a Apple) no iPhone; quem permite criar conta precisa permitir excluí-la dentro do app; textos e imagens da loja não podem prometer o que o app não faz.
 
+5.14 Bastidores (servidor, dados, login e pagamento; vale em qualquer tecnologia)
+Só se aplica se o produto tiver servidor, banco de dados, login, pagamento ou envio de e-mail. Antes de escolher, pergunte o que preciso e ofereça 2 ou 3 opções com a sua recomendação (veja a seção "Bastidores" do OPCOES.md, se estiver disponível). Para login, pagamento e e-mail, prefira serviço pronto e conhecido a código próprio.
+- Segredos: chaves, senhas e tokens ficam em variáveis de ambiente, nunca no código nem no repositório. O .env entra no .gitignore, com um .env.example só com os nomes. Variável com prefixo público (NEXT_PUBLIC_, VITE_...) vai para o navegador: nunca ponha segredo nela. Chave que já foi publicada é chave vazada: troque-a no serviço de origem.
+- Nunca confie no navegador: valide toda entrada no servidor (tipo, tamanho, formato), mesmo que a tela já valide.
+- Quem pode ver o quê: toda rota e toda consulta que mexe em dado de alguém confere quem está pedindo e se tem permissão. Esconder o botão não protege. Em banco com regra por linha, ligue as regras.
+- Login: serviço ou biblioteca pronta; nunca guarde senha em texto (o hash é feito pela biblioteca); sessão em cookie com httpOnly, secure e sameSite; limite de tentativas; recuperação de conta por link de uso único e com prazo.
+- Banco: consultas com parâmetros (nunca montar SQL colando texto), migrações versionadas, backup automático e restauração testada.
+- Pagamento: use o provedor (página ou componente dele). Nunca receba nem guarde número de cartão. Confirme o pagamento pelo aviso do provedor (webhook) com a assinatura verificada, não pela tela de sucesso.
+- Erros: a pessoa vê uma mensagem simples e útil; o detalhe técnico vai para o registro do servidor, nunca para a tela, e sem dado pessoal.
+- Abuso: limite de pedidos por pessoa em login, contato e envio de e-mail; CORS só para o endereço do seu site; formulário público com proteção contra robô.
+- Arquivos enviados: confira tipo e tamanho, guarde em armazenamento próprio ou fora da pasta pública e nunca execute o que foi enviado.
+- Dados pessoais (LGPD): colete só o necessário, diga para quê e ofereça um caminho para a pessoa pedir exclusão. Se o produto lida com dado sensível, diga que vale a revisão de quem entende de lei.
+- Dependências: poucas, de fonte conhecida, com versão fixa e atualizações de segurança em dia.
+- No fim, diga o que você NÃO conseguiu conferir. O verificador só lê texto e isto não substitui uma revisão de segurança.
+
 6) MÍNIMOS
 - Texto corrido de 16px; nada abaixo de 12px.
 - Contraste AA nos dois temas (4,5:1 no texto normal; 3:1 no texto grande e nos componentes).
@@ -205,6 +221,12 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
   1) no comportamento (voltar, gestos, menus), siga a plataforma; 2) em cor, forma, espaço e tipografia, siga os tokens; 3) registre a escolha no PADRAO-VISUAL.md.
 - SE o mesmo produto tiver site e app:
   1) mantenha uma única fonte de tokens (um arquivo neutro que gera o CSS e o tema do app); 2) diferencie só o comportamento por plataforma; 3) nunca copie valores à mão entre os dois.
+- SE eu não souber qual serviço usar para login, banco, pagamento ou e-mail:
+  1) ofereça 2 ou 3 serviços prontos com vantagens e custo aproximado (confira os preços atuais, não use de memória); 2) recomende o mais simples que resolve; 3) registre a escolha no PADRAO-VISUAL.md.
+- SE o site for estático e precisar receber mensagens:
+  1) serviço de formulário pronto ou uma função pequena no servidor; 2) ou só um botão de WhatsApp ou e-mail com a mensagem pronta, sem servidor; 3) nunca coloque chave de envio no navegador.
+- SE o verificador achar um segredo no código:
+  1) pare e me avise antes de qualquer outra mudança; 2) diga que a chave precisa ser trocada no serviço de origem, mesmo depois de removida do código (ela continua no histórico do git); 3) mova para variável de ambiente e coloque o .env no .gitignore.
 - SE o celular engasgar:
   1) reduza o peso das imagens; 2) tire desfoques grandes e animações de layout; 3) adie o que está fora da tela.
 - SE o componente customizado (select, data, menu) não existir na stack:
@@ -239,6 +261,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Estrutura: três cards iguais como layout padrão, o mesmo arranjo repetido em toda tela, card dentro de card, modal para tudo, carrossel automático, barra de menu padrão de 5 ícones iguais, login com abas dentro de um card.
 - Texto: "Saiba mais", "Clique aqui", "Nenhum dado encontrado", slogans vagos, números, depoimentos e logos inventados.
 - Código: valores arbitrários (p-[13px], rounded-[10px]), z-index alto, "transition: all", <div> clicável, imagem sem alt, controle nativo sem estilo, "dark:" espalhado.
+- Bastidores: chave ou senha escrita no código, .env no repositório, CORS aberto para todos, erro técnico na tela, login sem limite de tentativas, validação só no navegador, SQL montado colando texto.
 
 9) REGISTRO
 - Crie (ou atualize) o PADRAO-VISUAL.md na raiz com: briefing, identidade visual, tokens, cabeçalho padrão, o elemento central de cada tela (com o porquê), exceções justificadas e o Plano B (passo 7). O próximo agente deve seguir o sistema sem nova explicação.
@@ -246,6 +269,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 
 10) CONFERÊNCIA (em toda tarefa que mexe em tela)
 - Crie um verificador simples, sem dependências externas, que acuse os itens de código do passo 8 e rode junto com o build e o lint. ERRO bloqueia; AVISO pede conserto ou um comentário "exceção: motivo". (Pode usar scripts/checar-estilo.mjs deste repositório.)
+- Bastidores (se houver servidor): o verificador procura segredos no código, .env fora do .gitignore, segredo em variável pública, CORS aberto, erro técnico enviado ao navegador, SQL montado com texto e cookie sem proteção. Ele só lê texto: confira à mão o que ele não vê (quem pode ver o quê, validação no servidor, limites, backup) e, se não conferiu, escreva "não revisei a segurança do servidor".
 - Site público: cada página com título, descrição e imagem de compartilhamento próprios, um só H1, imagens leves com tamanho reservado (nada pulando na tela), sem noindex esquecido, sem rastros de IA (lorem ipsum, comentários "gerado por", textos de exemplo) e funcionando no celular (a lista completa, com sitemap, robots, dados estruturados e Search Console, está no OPCOES.md).
 - App nativo: o verificador cobre pouco (ele lê estilos web). Diga isso e confira no simulador ou no aparelho: áreas seguras, texto grande, modo escuro, voltar e sem internet. Se não puder abrir o simulador, escreva "não testei no aparelho".
 - Com navegador disponível: confira 360, 768 e 1280px, nos modos claro e escuro. Procure rolagem horizontal, texto pequeno, contraste baixo, alvo de toque abaixo de 44px, imagem sem dimensão e mais de um elemento em destaque cheio por tela.
@@ -256,13 +280,13 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 Não reescreva o que funciona.
 0) O NORTE, ANTES DE TUDO: pergunte sobre o que é o site (arquitetura, saúde, loja, portfólio...) e o que ele precisa gerar (contato, venda, agendamento...), e em que etapa está quem chega (conhecendo, comparando ou pronto para decidir). Se eu não responder, deduza do código e do conteúdo e peça para eu confirmar. Com a resposta, ofereça opções para esse assunto (paleta, estilo visual, menu, movimento, formatos de oferta e prova; veja o OPCOES.md, se estiver disponível), com a sua recomendação. Registre o assunto, o objetivo e as escolhas no PADRAO-VISUAL.md. Daí em diante, toda correção e toda sugestão seguem esse norte.
 a) Faça o passo 0 e a conferência do passo 10.
-b) Liste os problemas por gravidade: primeiro o que quebra o uso (estouro em 360px, contraste, controles nativos, foco), depois a consistência (valores fora da escala, tokens), por último a estética.
+b) Liste os problemas por gravidade: primeiro segredo escrito no código (mostre no topo e peça para trocar a chave), depois o que quebra o uso (estouro em 360px, contraste, controles nativos, foco), depois a consistência (valores fora da escala, tokens), por último a estética.
 c) Mostre o relatório, dizendo para cada achado se ele atrapalha o norte, e espere meu OK antes de mudanças grandes de layout.
 d) Corrija de baixo para cima: tokens, depois componentes compartilhados, depois as telas. Repita a conferência.
 
 REGRAS GERAIS
 - Responda e escreva relatórios em português do Brasil.
-- Não altere lógica, rotas, banco de dados nem textos de conteúdo. Só o padrão visual.
+- Ao ajustar o visual, não altere lógica, rotas, banco de dados nem textos de conteúdo. Só mexa nos bastidores (servidor, dados, login, pagamento) se eu pedir, seguindo o passo 5.14; na auditoria, apenas relate e espere o meu OK.
 - Ao final, mostre o que foi criado e confirme que build e lint passam.
 - Ao terminar, liste as worktrees e branches que você criou e pergunte antes de apagar. Nunca apague as que você não criou.
 ```
