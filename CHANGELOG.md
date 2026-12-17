@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.16.0] - 2026-12-17
+
+- `OPCOES.md`: seção "Contato" nas ideias de página, com alternativas ao formulário longo (uma pergunta por vez, resumo e mensagem pronta no WhatsApp, atalho direto, formulário curto) e a orientação de medir antes de prometer resultado.
+
 ## [1.15.0] - 2026-12-17
 
 - `OPCOES.md`: nove paletas novas (G a O) em 60/30/10, com contraste calculado e as limitações de cada uma anotadas; tabela por assunto atualizada.

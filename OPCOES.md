@@ -106,6 +106,16 @@ Referências de estilo, para inspirar. Recrie do seu jeito, com seus textos e im
 - [ ] Menu em pílulas flutuantes no topo, com busca (atalho `Ctrl+K` ou `⌘K`).
 - [ ] Bloco de apresentação em texto grande, com muito respiro e um link com seta.
 
+**Contato (quando o site precisa gerar mensagens ou pedidos)**
+
+Cada campo a mais é um motivo para desistir. Em vez do formulário longo de sempre, escolha um destes:
+- [ ] **Uma pergunta por vez:** "Com o que você precisa de ajuda?" com 3 ou 4 opções grandes para tocar, um botão de continuar e um indicador de etapa (1 de 4). Nada digitado até a última etapa, e o que já foi respondido não se perde ao voltar.
+- [ ] **Resumo e mensagem pronta:** a última tela agradece pelo nome, mostra o que a pessoa escolheu e abre o WhatsApp (ou o e-mail) com a mensagem já escrita, para ela só enviar. Ofereça também "copiar os detalhes" e "recomeçar".
+- [ ] **Atalho direto:** um botão de WhatsApp fixo, com o texto "Falar agora" e a mensagem inicial preenchida.
+- [ ] **Formulário curto, se for inevitável:** no máximo 3 campos (nome, contato e mensagem), rótulos claros, erro dito em palavras ao lado do campo e sem código de letras difíceis de ler.
+- Em qualquer um: diga o que acontece depois ("respondemos em até 1 dia útil") e confirme o envio na tela. Quem escolheu a mensagem pronta precisa saber que ainda falta apertar enviar no aplicativo.
+- Dá para **medir**: compare quantas pessoas chegam ao contato antes e depois da troca, no mesmo período. Não prometa um percentual antes de medir no seu site.
+
 **Catálogo ou lista grande**
 - [ ] Filtros por categoria com a contagem de itens em cada um.
 - [ ] Prévia ao vivo dentro do próprio cartão.
