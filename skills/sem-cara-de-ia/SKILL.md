@@ -16,7 +16,7 @@ Esta skill aplica o padrão do repositório sem-cara-de-ia. Os arquivos moram na
    - **auditar** (projeto que já existe): vá ao passo 11, que começa pelo norte.
    - **conferir** (só verificar, sem mudar nada): pule o resto e siga a seção "Modo conferir" abaixo.
    - Se não ficar claro qual dos três a pessoa quer, pergunte em uma linha: criar do zero, melhorar um projeto que já existe ou só conferir.
-3. Antes de desenhar, pergunte o assunto do site, o que ele precisa gerar e em que etapa está quem chega. Se faltar algo, faça UMA pergunta com todos os itens e uma sugestão para cada.
+3. Antes de desenhar, pergunte o assunto do site, o que ele precisa gerar, em que etapa está quem chega e a plataforma (site, webapp instalável ou app nativo; no app, iPhone, Android ou os dois). Se faltar algo, faça UMA pergunta com todos os itens e uma sugestão para cada.
 4. Para paleta, estilo visual, menu, movimento, página de venda e funil, leia `${CLAUDE_PLUGIN_ROOT}/OPCOES.md` e ofereça de 2 a 3 opções que combinem com o assunto, com a sua recomendação. Aplique só o que a pessoa escolher. Se ela trouxer uma cor, derive o resto pela receita do arquivo.
 5. Para tokens e decisões visuais, o ponto de partida é `${CLAUDE_PLUGIN_ROOT}/starter/estilo-base.css`; o modelo do registro é `${CLAUDE_PLUGIN_ROOT}/starter/PADRAO-VISUAL.md` e o trecho do CLAUDE.md está em `${CLAUDE_PLUGIN_ROOT}/starter/CLAUDE-trecho.md`. Copie-os para o projeto, adaptando; o projeto existente tem prioridade (passo 0 do prompt).
 6. Para conferir, rode o verificador sobre a pasta do projeto:

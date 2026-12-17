@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.0] - 2026-12-17
+
+- Briefing: nova pergunta de plataforma (site, webapp instalável ou app nativo).
+- Passo 5.12 (webapp instalável) e 5.13 (app nativo, em qualquer tecnologia): convenção da plataforma, tokens em tema único, áreas seguras, texto do sistema, voltar, rede, permissões, leitor de tela e regras das lojas.
+- Plano B: conflito entre plataforma e padrão visual; site e app com uma só fonte de tokens.
+- Conferência: aviso de que o verificador cobre pouco em app nativo.
+
 ## [1.12.0] - 2026-12-17
 
 - README: nova seção "Comece por aqui", com glossário e três caminhos (criar, auditar, conferir), cada um com a frase para escrever, o que o agente pergunta e o que a pessoa recebe.

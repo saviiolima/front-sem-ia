@@ -20,6 +20,7 @@ Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os comp
 
 1) BRIEFING (eu preencho; se faltar algo, faça UMA pergunta com todos os itens juntos e uma sugestão para cada)
 - Produto: [o que é, numa frase]
+- Plataforma: [site, webapp instalável (PWA) ou app nativo; se for app: iPhone, Android ou os dois, e a tecnologia, se já houver]
 - Assunto e objetivo: [ex.: arquitetura, saúde, loja, portfólio; e o que a página precisa gerar: contato, venda, agendamento, reconhecimento]
 - Público e dispositivo: [quem usa, em que aparelho, com que pressa]
 - Tarefa principal do usuário: [o que ele veio fazer]
@@ -129,7 +130,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Lei de Fitts: a ação principal é grande e fica perto. Lei de Hick: menos opções por vez.
 - Destaque o diferente (efeito Von Restorff): só a opção recomendada.
 - Pico e fim: capriche no momento principal e na tela de conclusão.
-5.11 Celular (desenhe primeiro em 360px e depois amplie)
+5.11 Celular na web (site e webapp; desenhe primeiro em 360px e depois amplie)
 - Zona do polegar: a ação principal fica embaixo, fixa se a tela rolar; ações destrutivas ficam longe dela.
 - Áreas seguras: use viewport-fit=cover e env(safe-area-inset-*) nas barras fixas, folhas e botões do rodapé.
 - Altura de tela: 100dvh no lugar de 100vh (100svh quando o bloco não pode mudar de tamanho ao rolar).
@@ -140,6 +141,28 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Formulário longo vira etapas curtas, sem perder o que já foi digitado.
 - Imagens no tamanho da tela (srcset e sizes), com loading="lazy" abaixo da primeira dobra; a imagem principal carrega sem lazy.
 - Aumentar o texto do sistema não quebra o layout; a tela também funciona deitada.
+5.12 Webapp instalável (PWA), além do 5.11
+- Manifesto (nome, ícones, start_url, display: standalone, theme_color e cor de fundo) e ícones em todos os tamanhos, inclusive o da tela de início do iPhone.
+- Cor da barra do sistema (theme-color) igual à da tela; sem barra de endereço quando instalado, então o app precisa ter botão de voltar próprio.
+- Funciona sem internet: ao menos uma tela de aviso honesta, e o que já foi carregado continua disponível. Mostre quando a conexão cair e quando voltar.
+- Só sugira instalar depois que a pessoa tiver visto valor, nunca na primeira tela.
+- Atualização: avise quando houver versão nova, em vez de trocar a tela de repente.
+- Notificações e outros recursos do aparelho: peça permissão só no momento em que fazem sentido.
+
+5.13 App nativo (iPhone e Android, em qualquer tecnologia)
+- Siga a convenção de cada sistema nos comportamentos (voltar, gestos, menus, folhas, seletores, teclado). Os tokens deste projeto mandam em cor, forma, espaçamento e tipografia; a plataforma manda no comportamento. Se houver conflito, a plataforma vence no comportamento e registre no PADRAO-VISUAL.md.
+- Tokens num arquivo de tema único (cores por papel, espaçamento, raios, tipografia, movimento), com claro e escuro; nenhum valor solto nas telas. Se o mesmo produto tiver web e app, use uma só fonte de tokens para os dois.
+- Alvos de toque: 44 pt no iPhone e 48 dp no Android, no mínimo.
+- Áreas seguras (entalhe, barra de status, indicador de início) respeitadas em toda tela, inclusive em barras e botões fixos no rodapé.
+- Texto acompanha o tamanho de fonte do sistema (texto dinâmico no iPhone, escala de fonte no Android) sem quebrar o layout.
+- Modo escuro seguindo o sistema, com os mesmos tokens redefinidos.
+- Voltar: o gesto ou botão do sistema sempre funciona e faz o que a pessoa espera; nunca prenda a pessoa numa tela.
+- Estados de rede: carregando, vazio, erro e sem internet em toda lista, com "tentar de novo"; o que for possível funciona offline.
+- Permissões (câmera, localização, notificações): peça só quando a pessoa usa o recurso, explique antes por quê, e tenha caminho para quem recusou.
+- Feedback tátil leve nas ações que confirmam algo; nunca em excesso.
+- Leitor de tela: todo controle com rótulo, ordem de leitura lógica e estados anunciados.
+- Primeira abertura: tela de abertura rápida e sem texto longo, sem tutorial obrigatório; o login só aparece quando for preciso.
+- Regras das lojas (confira a versão vigente antes de publicar): quem oferece login por Google ou outro provedor social costuma precisar oferecer também uma opção equivalente em privacidade (como Entrar com a Apple) no iPhone; quem permite criar conta precisa permitir excluí-la dentro do app; textos e imagens da loja não podem prometer o que o app não faz.
 
 6) MÍNIMOS
 - Texto corrido de 16px; nada abaixo de 12px.
@@ -173,6 +196,10 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
   1) deixe o conteúdo rolar até o campo em foco; 2) prenda o botão no rodapé da área visível; 3) divida o formulário em etapas.
 - SE uma barra fixa ficar atrás da barra do sistema:
   1) some env(safe-area-inset-bottom) ao padding; 2) confira viewport-fit=cover.
+- SE a plataforma e o padrão visual se contradisserem (app nativo):
+  1) no comportamento (voltar, gestos, menus), siga a plataforma; 2) em cor, forma, espaço e tipografia, siga os tokens; 3) registre a escolha no PADRAO-VISUAL.md.
+- SE o mesmo produto tiver site e app:
+  1) mantenha uma única fonte de tokens (um arquivo neutro que gera o CSS e o tema do app); 2) diferencie só o comportamento por plataforma; 3) nunca copie valores à mão entre os dois.
 - SE o celular engasgar:
   1) reduza o peso das imagens; 2) tire desfoques grandes e animações de layout; 3) adie o que está fora da tela.
 - SE o componente customizado (select, data, menu) não existir na stack:
@@ -215,6 +242,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 10) CONFERÊNCIA (em toda tarefa que mexe em tela)
 - Crie um verificador simples, sem dependências externas, que acuse os itens de código do passo 8 e rode junto com o build e o lint. ERRO bloqueia; AVISO pede conserto ou um comentário "exceção: motivo". (Pode usar scripts/checar-estilo.mjs deste repositório.)
 - Site público: cada página com título e descrição próprios, imagens leves e funcionando no celular (a lista completa, com Search Console e mapa do site, está no OPCOES.md).
+- App nativo: o verificador cobre pouco (ele lê estilos web). Diga isso e confira no simulador ou no aparelho: áreas seguras, texto grande, modo escuro, voltar e sem internet. Se não puder abrir o simulador, escreva "não testei no aparelho".
 - Com navegador disponível: confira 360, 768 e 1280px, nos modos claro e escuro. Procure rolagem horizontal, texto pequeno, contraste baixo, alvo de toque abaixo de 44px, imagem sem dimensão e mais de um elemento em destaque cheio por tela.
 - Perguntas finais: dá para reconhecer o produto só pelo visual? A ação principal aparece sem rolar em 360x640? No celular, com o teclado aberto, dá para terminar a tarefa? Algo só funciona com mouse? Se não houver aparelho real, diga que testou só pela simulação. O modo escuro foi desenhado ou só invertido? Telas de assuntos diferentes têm formatos diferentes?
 - Só diga que terminou depois de corrigir o que apareceu e repetir a conferência.

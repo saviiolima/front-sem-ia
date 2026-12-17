@@ -9,6 +9,7 @@
 - **Opções escolhidas:** [paleta, estilo visual, menu, movimento, formatos de oferta]
 
 ## 1. Briefing
+- **Plataforma:** [site, webapp instalável (PWA) ou app nativo; iPhone, Android ou os dois; tecnologia]
 - **Produto:** [o que é, numa frase]
 - **Público e dispositivo:** [quem usa, em que aparelho, com que pressa]
 - **Tarefa principal do usuário:** [o que ele veio fazer]
