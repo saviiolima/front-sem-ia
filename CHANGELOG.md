@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.17.0] - 2026-12-17
+
+- `OPCOES.md`, seção 7: virou "Antes de entregar e depois de publicar", com blocos de arquivos e rastreamento, cada página, velocidade e estabilidade, limpeza e pós-publicação (de 10 para cerca de 30 itens).
+- Prompt, passo 10: itens de site público ampliados (imagem de compartilhamento, H1 único, nada pulando na tela, sem noindex, sem rastros de IA).
+
 ## [1.16.0] - 2026-12-17
 
 - `OPCOES.md`: seção "Contato" nas ideias de página, com alternativas ao formulário longo (uma pergunta por vez, resumo e mensagem pronta no WhatsApp, atalho direto, formulário curto) e a orientação de medir antes de prometer resultado.

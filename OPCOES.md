@@ -200,17 +200,41 @@ Receita para a capa de um site com foto, em seis passos:
 
 No celular, volte para linhas curtas e alinhadas à esquerda se o escalonado ficar apertado.
 
-## 7. Depois de publicar o site
+## 7. Antes de entregar e depois de publicar
 
-Lista para sites públicos:
-- [ ] Cadastrar no Google Search Console.
-- [ ] Gerar o mapa do site (`sitemap.xml`) e enviar.
+Para sites públicos. O agente consegue conferir grande parte do primeiro bloco direto no código; marque o que se aplica ao seu site.
+
+**Antes de entregar: arquivos e rastreamento**
+- [ ] `sitemap.xml` e `robots.txt` na raiz; o `robots.txt` não bloqueia o que deve aparecer.
+- [ ] Nenhuma página com `noindex` esquecido (comum em versão de teste).
+- [ ] Endereço canônico em cada página.
+- [ ] Endereços (slugs) curtos e legíveis, sem acento nem espaço.
+- [ ] HTTPS em tudo, sem conteúdo misto.
+- [ ] Opcional: um `llms.txt` que descreve o site para assistentes de IA. É uma prática nova e não há garantia de efeito.
+
+**Antes de entregar: cada página**
+- [ ] Título e descrição próprios.
+- [ ] Um só título principal (H1) e a hierarquia (H2, H3) sem pular nível.
+- [ ] Texto alternativo nas imagens que têm significado; vazio nas decorativas.
+- [ ] Links entre as páginas do próprio site e nenhum link quebrado.
+- [ ] Dados estruturados conforme o negócio (por exemplo, empresa local com nome, endereço e horário), para o Google entender o site.
+- [ ] Imagem de compartilhamento (Open Graph: título, descrição e imagem). Teste colando o link no WhatsApp.
+
+**Antes de entregar: velocidade e estabilidade**
+- [ ] Imagens leves (WebP ou AVIF), no tamanho certo, e carregadas só quando aparecem (abaixo da primeira dobra).
+- [ ] Nada pulando na tela: reserve largura e altura de imagens, vídeos e fontes.
+- [ ] Rode o PageSpeed ou o Lighthouse e anote as notas antes e depois de corrigir.
+- [ ] Pixels de anúncio e de análise carregam adiados (por exemplo, depois da primeira interação), para não pesar na abertura. Atenção: isso pode deixar de contar quem sai logo, e o aviso de cookies continua valendo.
+
+**Antes de entregar: limpeza**
+- [ ] Sem rastros de IA no código e na tela: comentários "gerado por", `lorem ipsum`, textos e e-mails de exemplo, links `#`, placeholders.
+- [ ] Testado em celular, tablet e computador, e em mais de um navegador.
+
+**Depois de publicar**
+- [ ] Cadastrar no Google Search Console, verificar o site e enviar o mapa do site.
 - [ ] Instalar uma análise de visitas (com aviso de cookies, se couber).
 - [ ] Criar o perfil da empresa no Google, se tiver endereço ou atendimento local.
 - [ ] Definir as palavras que as pessoas pesquisam e usá-las nos textos.
-- [ ] Título e descrição próprios em cada página.
-- [ ] Funciona no celular.
-- [ ] Site rápido, com imagens leves.
 - [ ] Conseguir links de outros sites.
 - [ ] Manter atualizado.
 

@@ -1,6 +1,6 @@
 {
   "name": "sem-cara-de-ia",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "description": "Kit para agentes de IA criarem sites e produtos digitais com direção própria: prompt, opções por assunto, estilo base e verificador.",
   "type": "module",
   "license": "MIT",
