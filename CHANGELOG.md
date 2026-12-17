@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.15.0] - 2026-12-17
+
+- `OPCOES.md`: nove paletas novas (G a O) em 60/30/10, com contraste calculado e as limitações de cada uma anotadas; tabela por assunto atualizada.
+- Duas ideias novas nos detalhes de acabamento: seleção com identidade própria e esboço antes da tela.
+- Ficaram de fora, de propósito, as paletas em degradê roxo-azul e arco-íris (visual genérico de IA).
+
 ## [1.14.0] - 2026-12-17
 
 - `OPCOES.md`: seção de fontes, com pares por assunto, onde encontrar (Google Fonts, Fontsource, Bunny Fonts, Fontshare), como escolher e como carregar.

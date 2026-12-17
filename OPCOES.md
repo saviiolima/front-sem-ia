@@ -8,17 +8,17 @@ Pontos de partida, não regras. Os números de menu são os do passo 5.8 do prom
 
 | Seu site é... | Paleta | Menu no celular | Movimento que ajuda |
 |---|---|---|---|
-| Loja ou catálogo | A, C ou E | 1 (encolhe ao rolar) e 6 (busca embaixo) | produto voa para a sacola, card vira a tela |
+| Loja ou catálogo | A, C, E ou N | 1 (encolhe ao rolar) e 6 (busca embaixo) | produto voa para a sacola, card vira a tela |
 | Painel, sistema ou SaaS | A ou D | 7 (menu lateral) | quase nenhum: ação repetida abre na hora |
 | Finanças | F ou D | 2 (pílula flutuante) | números rolando, confirmação clara |
-| Saúde e bem-estar | D | 2 (pílula flutuante) | poucas animações, curtas e calmas |
-| Comida, café ou delivery | E ou C | 1 (encolhe ao rolar) | carrossel com encaixe, pulsar ao adicionar |
-| Academia, esporte ou evento | B ou A | 3 (cresce e vira menu) | entrada em sequência |
-| Portfólio, música ou cultura | C ou A | 9 (título que encolhe) | revelar imagem, elemento compartilhado |
+| Saúde e bem-estar | D, J ou G | 2 (pílula flutuante) | poucas animações, curtas e calmas |
+| Comida, café ou delivery | E, O ou G | 1 (encolhe ao rolar) | carrossel com encaixe, pulsar ao adicionar |
+| Academia, esporte ou evento | B, A, H ou K | 3 (cresce e vira menu) | entrada em sequência |
+| Portfólio, música ou cultura | C, A, K ou N | 9 (título que encolhe) | revelar imagem, elemento compartilhado |
 | Conteúdo, blog ou notícias | C ou D | 9 (título que encolhe) | o mínimo |
 | Arquitetura ou imóveis | C ou A | 9 (título que encolhe) | revelar foto, pouco texto animado |
-| Turismo ou hospedagem | E ou A | 1 (encolhe ao rolar) | carrossel com encaixe, revelar foto |
-| Serviços | D ou B | 6 (busca embaixo) ou 1 | o mínimo, confirmação clara |
+| Turismo ou hospedagem | E, A, H ou M | 1 (encolhe ao rolar) | carrossel com encaixe, revelar foto |
+| Serviços | D, B, I ou L | 6 (busca embaixo) ou 1 | o mínimo, confirmação clara |
 
 Não achou o seu? Diga ao agente o assunto e peça 2 ou 3 opções com a recomendação dele.
 
@@ -34,9 +34,22 @@ Não achou o seu? Diga ao agente o assunto e peça 2 ou 3 opções com a recomen
 | D | Clínico e verde-petróleo | `#F4F8F7` | `#17494D` | `#0F7A6C` | branco |
 | E | Creme, café e tomate | `#FBF5EC` | `#3B2418` | `#B83A1B` | branco |
 | F | Verde-noite e menta | `#0F1B17` | `#B7C9C1` | `#4ADE80` | escuro `#111111` |
+| G | Cereja e rosa | `#FFE8F0` | `#7A0019` | `#D60026` | branco |
+| H | Pôr do sol | `#5B1A6B` | `#FFE08A` | `#FF6B4A` | escuro `#111111` |
+| I | Mirtilo e campo | `#E6F7C8` | `#1E2A68` | `#4169E1` | branco |
+| J | Floresta clara | `#F9FCF8` | `#0F3D2E` | `#166534` | branco |
+| K | Ameixa e lima | `#542C5F` | `#F5F1E8` | `#C7E84B` | escuro `#111111` |
+| L | Cobalto, sálvia e creme | `#FFF4DC` | `#3155FF` | `#A8D5BA` | escuro `#111111` |
+| M | Marinho e âmbar | `#0B132B` | `#F4D6B0` | `#D97706` | escuro `#111111` |
+| N | Ardósia e rosa | `#121212` | `#F1F5F9` | `#EC4899` | escuro `#111111` |
+| O | Café, manteiga e coral | `#24211F` | `#F4D06F` | `#E85D3F` | escuro `#111111` |
 
 - O texto sobre o destaque, na tabela, passa o contraste AA (4,5:1).
 - Na paleta B, o amarelo quase some sobre a base: use-o só como **fundo** com texto escuro, nunca como texto ou borda fina.
+- Na paleta L, o verde-sálvia sobre o creme dá só 1,5:1: use-o **só como fundo** de bloco ou botão, com texto escuro. O azul cobalto é o que serve de texto e de destaque forte (5,0:1 sobre o creme; texto branco sobre ele, 5,4:1).
+- Nas paletas G, H, I e O, o destaque sobre a base fica entre 4,1:1 e 4,6:1: serve para botão e ícone grande, mas não para texto pequeno solto.
+- As paletas H, K, M, N e O são escuras ou de contraste forte: peça o tema claro derivado se o produto precisar dos dois.
+- Roxo e azul em degradê brilhante, ou o arco-íris completo, são o visual genérico que o prompt manda evitar. Por isso ficaram de fora, mesmo que o agente os encontre por aí.
 - A paleta é o começo. Os demais tokens (bordas, texto de apoio, estados e o outro tema) o agente deriva e confere.
 
 ### Partir de uma cor sua
@@ -79,6 +92,8 @@ Servem para qualquer assunto. Marque os que quiser.
 - [ ] **Blur na troca de ícone:** um ícone vira o outro com um desfoque curto.
 - [ ] **Profundidade no modo escuro:** sombra quase some; use superfícies mais claras para o que está por cima.
 - [ ] **`dvh` no celular:** troque `100vh` por `100dvh`, que acompanha a barra do navegador.
+- [ ] **Seleção com identidade própria:** caixa de marcar e botão de escolha desenhados (por exemplo, um círculo que vira "check" com uma transição curta), em vez do controle padrão do navegador. Mantenha o foco visível e a área de toque de 44px.
+- [ ] **Esboço antes da tela:** rabisque a tela no papel (ou em caixas simples) antes de abrir a ferramenta; decide a hierarquia sem cair no primeiro layout que vem.
 - [ ] **`multiply` em foto de fundo branco:** `mix-blend-mode: multiply` faz o branco sumir sobre fundo claro.
 
 ## 4. Ideias de página e de movimento

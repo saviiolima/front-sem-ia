@@ -130,7 +130,7 @@ Em vez de colar o prompt, instale uma vez e use sempre. No Claude Code:
 | Arquivo | Para quê |
 |---|---|
 | [`PROMPT.md`](./PROMPT.md) | O prompt completo: briefing, identidade visual, tokens, layout, componentes, mínimos, Plano B, sinais de interface genérica, registro, conferência e auditoria. |
-| [`OPCOES.md`](./OPCOES.md) | Cardápio por assunto do site: paletas 60/30/10, menu, movimento e detalhes de acabamento, para escolher. |
+| [`OPCOES.md`](./OPCOES.md) | Cardápio por assunto do site: 15 paletas 60/30/10, menu, movimento e detalhes de acabamento, para escolher. |
 | [`skills/sem-cara-de-ia/SKILL.md`](./skills/sem-cara-de-ia/SKILL.md) | A skill do Claude Code. Só aponta para os outros arquivos, sem duplicar. |
 | [`starter/estilo-base.css`](./starter/estilo-base.css) | Tokens iniciais: espaçamento, raios, tipografia, cores por papel, sombras, camadas e movimento. Tema claro, escuro e `prefers-reduced-motion`. |
 | [`starter/PADRAO-VISUAL.md`](./starter/PADRAO-VISUAL.md) | Modelo do arquivo que o agente mantém no seu projeto, para o próximo agente seguir o mesmo sistema. |
@@ -177,7 +177,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.14 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.15 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 
