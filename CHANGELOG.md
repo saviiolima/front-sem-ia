@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.11.1] - 2026-12-17
+
+- README: instalação da skill em quatro passos, avisando que o passo 1 pode já instalar o plugin.
+- Prompt: pergunta sempre se a pessoa quer instalar o kit como plugin, a menos que a skill já esteja instalada.
+
 ## [1.11.0] - 2026-12-17
 
 - O repositório vira um plugin do Claude Code, com a skill `sem-cara-de-ia` (`.claude-plugin/` e `skills/`). A skill lê os arquivos do próprio repositório, então não duplica nada.

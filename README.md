@@ -29,12 +29,25 @@ Projeto que já existe? Use o **passo 11 (auditoria)** do prompt: ele lista o qu
 
 Em vez de colar o prompt, instale uma vez e use sempre. No Claude Code:
 
+1. Adicione o repositório como fonte de plugins (em alguns casos este comando já instala o plugin):
+
 ```
 /plugin marketplace add saviiolima/sem-cara-de-ia
+```
+
+2. Instale o plugin (pode ser que o passo 1 já tenha instalado; nesse caso este passo só confirma):
+
+```
 /plugin install sem-cara-de-ia@sem-cara-de-ia
 ```
 
-Depois, chame `/sem-cara-de-ia:sem-cara-de-ia` (ou peça para criar ou auditar uma tela, e o Claude usa a skill sozinho). A skill lê o `PROMPT.md`, o `OPCOES.md`, o estilo base e o verificador direto da instalação, então não há cópia para ficar velha.
+3. Carregue sem reiniciar:
+
+```
+/reload-plugins
+```
+
+4. Use. Chame `/sem-cara-de-ia:sem-cara-de-ia` (ou peça para criar ou auditar uma tela, e o Claude usa a skill sozinho). A skill lê o `PROMPT.md`, o `OPCOES.md`, o estilo base e o verificador direto da instalação, então não há cópia para ficar velha.
 
 **Atualizar:** o plugin não tem `version` fixa, então cada commit novo neste repositório conta como atualização. Quem instalou recebe com `/plugin marketplace update sem-cara-de-ia` e `/reload-plugins`, ou liga a atualização automática do marketplace em `/plugin` e depois em Marketplaces. A atualização automática vem desligada por padrão em marketplaces de terceiros.
 
@@ -89,7 +102,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.11 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.11.1 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 

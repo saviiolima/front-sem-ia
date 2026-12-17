@@ -12,6 +12,9 @@ Arquivos de apoio: `starter/estilo-base.css` (tokens) e `scripts/checar-estilo.m
 ```
 Neste projeto, a interface deve seguir um padrão visual único e escrito, com cara de produto profissional, e não o visual padrão do navegador nem o que a IA produz quando ninguém decide nada. Configure tudo abaixo ANTES de criar telas. Trabalhe por etapas e me mostre o resultado de cada uma.
 
+INSTALAR COMO PLUGIN (pergunte sempre, antes de começar)
+Pergunte se eu quero instalar este kit como plugin do Claude Code, para não precisar colar o prompt toda vez. Se eu disser que sim, mostre estes passos e espere eu avisar que terminei: 1) /plugin marketplace add saviiolima/sem-cara-de-ia; 2) /plugin install sem-cara-de-ia@sem-cara-de-ia; 3) /reload-plugins; 4) chamar /sem-cara-de-ia:sem-cara-de-ia. Se eu disser que não, siga em frente sem insistir. Pule esta pergunta se a skill sem-cara-de-ia já estiver instalada ou se você já estiver rodando por ela.
+
 0) RESPEITE O QUE JÁ EXISTE
 Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os componentes de UI que o código já tem. O que existe tem prioridade sobre este prompt: reaproveite os nomes e nunca crie um segundo sistema de estilo ao lado do primeiro. Se houver divergência, registre no PADRAO-VISUAL.md.
 
