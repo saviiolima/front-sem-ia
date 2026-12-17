@@ -4,6 +4,80 @@ Kit para agentes de IA (Claude Code, Cursor, Codex...) criarem sites e produtos 
 
 Feito para quem programa com ajuda de IA e quer que o resultado saia com cara de produto, não com espaçamento aleatório e menus parecendo HTML puro.
 
+## Comece por aqui
+
+Você não precisa entender de código para usar. Escolha o que quer fazer:
+
+| Eu quero... | Caminho |
+|---|---|
+| criar um site ou uma tela do zero | [Criar](#1-criar-do-zero) |
+| melhorar um projeto que já existe | [Auditar](#2-auditar-um-projeto-que-já-existe) |
+| só saber se está tudo certo, sem mudar nada | [Conferir](#3-só-conferir) |
+
+**Palavras que aparecem aqui**
+- **Agente de IA:** o assistente que escreve o código por você (Claude Code, Cursor, Codex...).
+- **Prompt:** o texto de instruções que você dá ao agente. O [`PROMPT.md`](./PROMPT.md) é o nosso.
+- **Skill:** um conjunto de instruções que o agente carrega sozinho, quando você chama o nome dela.
+- **Plugin:** a embalagem que instala a skill no Claude Code (veja [Instalar como skill](#instalar-como-skill-do-claude-code)).
+
+**Antes de começar, escolha uma das duas formas (uma vez só):**
+- **Instalar o plugin** (Claude Code): você passa a chamar `/sem-cara-de-ia:sem-cara-de-ia` e o resto é automático. Os passos estão em [Instalar como skill](#instalar-como-skill-do-claude-code).
+- **Colar o prompt** (qualquer agente): abra o [`PROMPT.md`](./PROMPT.md), copie o bloco e cole no agente. Nas frases abaixo, diga "siga o prompt" no lugar de chamar a skill.
+
+### 1. Criar do zero
+
+**Para quem:** vai começar um site ou uma tela nova.
+
+**O que escrever:**
+- Com o plugin: `/sem-cara-de-ia:sem-cara-de-ia criar`
+- Com o prompt colado: "Siga o prompt e crie o site do meu projeto."
+
+**O que o agente vai perguntar** (responda em frases simples):
+- Sobre o que é o site. Ex.: "É o site de um escritório de arquitetura em Belo Horizonte."
+- O que ele precisa gerar. Ex.: "Pedidos de orçamento."
+- Em que momento está quem chega. Ex.: "Ainda está conhecendo e comparando."
+
+Não sabe responder algo? Diga **"sugira"** e ele propõe 2 ou 3 opções com a recomendação dele.
+
+**O que acontece depois:** ele oferece opções de paleta, estilo visual, menu e movimento para o seu assunto (você escolhe pela letra ou pelo nome, ou pede "sugira"), cria as telas e confere o resultado.
+
+**O que você recebe:** as telas no padrão escolhido, o arquivo `PADRAO-VISUAL.md` com as decisões registradas (o próximo agente segue o mesmo sistema) e o resultado da conferência.
+
+### 2. Auditar um projeto que já existe
+
+**Para quem:** já tem um site ou app e quer deixá-lo com cara de produto, sem refazer tudo.
+
+**O que escrever:**
+- Com o plugin: `/sem-cara-de-ia:sem-cara-de-ia auditar`
+- Com o prompt colado: "Siga o prompt, passo 11, e faça a auditoria deste projeto."
+
+**O que o agente vai fazer:**
+1. Perguntar o assunto do site, o que ele precisa gerar e em que momento está quem chega (o "norte"). Se você não responder, ele deduz do código e pede confirmação.
+2. Oferecer opções para o seu assunto, com recomendação.
+3. Entregar um **relatório** dos problemas, do mais grave ao menos grave: primeiro o que quebra o uso (estouro no celular, contraste, controles sem estilo, foco), depois a consistência, por último a estética.
+4. **Esperar o seu OK** antes de mudar muito o layout.
+5. Corrigir de baixo para cima (tokens, componentes, telas) e conferir de novo.
+
+**O que você recebe:** o relatório, as correções aprovadas e o `PADRAO-VISUAL.md` com o norte registrado.
+
+### 3. Só conferir
+
+**Para quem:** quer saber se o visual segue o padrão, sem mudar nenhum arquivo.
+
+**O que escrever:**
+- Com o plugin: `/sem-cara-de-ia:sem-cara-de-ia conferir`
+- Sem plugin, no terminal: `node scripts/checar-estilo.mjs ./meu-projeto`
+
+**O que você recebe:** uma lista do que está fora do padrão, com o arquivo e a linha de cada item. Ele **só lê**: não muda nada.
+
+**Limite importante:** a conferência lê o texto do código. Ela não abre a tela, então não vê contraste real, rolagem horizontal nem tamanho dos botões no toque. Isso só se confere olhando no navegador, com a janela estreita (360 px) e larga.
+
+### Travou?
+
+- "Não sei o que responder": diga "sugira".
+- "O agente mudou mais do que eu queria": na auditoria ele deve esperar o seu OK; se não esperou, peça para desfazer e refazer só o que você aprovar.
+- "Quero outra cor ou outro estilo": diga a cor que você quer (ele calcula as outras) ou peça outro estilo do [`OPCOES.md`](./OPCOES.md).
+
 ## Por que existe
 
 Dois incômodos me levaram a criar isso:
@@ -13,7 +87,7 @@ Dois incômodos me levaram a criar isso:
 
 A ideia é simples: **escrever as decisões antes de desenhar, obrigar o agente a seguir e conferir depois**. Tokens em vez de valores soltos, regras em vez de gosto, e um plano B para quando algo não encaixar.
 
-## Como usar
+## Como usar, passo a passo (para quem cola o prompt)
 
 1. Abra o [`PROMPT.md`](./PROMPT.md), copie o bloco e cole no seu agente ao começar um projeto.
 2. Preencha só o **briefing** (produto, público, tarefa principal, dados reais). Todo o resto vale para qualquer projeto.
@@ -102,7 +176,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.11.1 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.12 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 

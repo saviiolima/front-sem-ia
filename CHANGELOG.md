@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.12.0] - 2026-12-17
+
+- README: nova seção "Comece por aqui", com glossário e três caminhos (criar, auditar, conferir), cada um com a frase para escrever, o que o agente pergunta e o que a pessoa recebe.
+- Skill: novo modo `conferir`, que roda o verificador sem alterar nada e explica o resultado em português simples; a skill pergunta qual modo quando não ficar claro.
+
 ## [1.11.1] - 2026-12-17
 
 - README: instalação da skill em quatro passos, avisando que o passo 1 pode já instalar o plugin.
