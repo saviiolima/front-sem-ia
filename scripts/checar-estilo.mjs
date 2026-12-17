@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * front-sem-ia · verificador de estilo (sem dependências)
+ * sem-cara-de-ia · verificador de estilo (sem dependências)
  *
  * Uso:
  *   node scripts/checar-estilo.mjs <pasta> [--json] [--ignorar=pasta1,pasta2]

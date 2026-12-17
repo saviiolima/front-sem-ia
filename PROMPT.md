@@ -1,4 +1,4 @@
-# front-sem-ia · prompt
+# sem-cara-de-ia · prompt
 
 Copie o bloco abaixo e cole no seu agente de IA (Claude Code, Cursor, Codex...) ao começar um projeto.
 Preencha só o **briefing** (passo 1). O resto vale para qualquer projeto.

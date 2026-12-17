@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.10.0] - 2026-12-17
+
+- O projeto passa a se chamar `sem-cara-de-ia` (antes `front-sem-ia`): o escopo foi além do front.
+- Nova descrição no README e no `package.json`.
+
 ## [1.9.0] - 2026-12-17
 
 - Passo 11 (auditoria) do prompt: começa pelo norte (assunto, objetivo e etapa de quem chega), oferece opções para o assunto e registra as escolhas.

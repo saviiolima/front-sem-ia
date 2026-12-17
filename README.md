@@ -1,8 +1,8 @@
-# front-sem-ia
+# sem-cara-de-ia
 
-Um prompt, um estilo base e um verificador para o agente de IA (Claude Code, Cursor, Codex...) criar interfaces **consistentes e com decisões próprias**, em vez da média genérica que a IA entrega sozinha.
+Kit para agentes de IA (Claude Code, Cursor, Codex...) criarem sites e produtos digitais **com direção própria**, em vez da média genérica que a IA entrega sozinha: um prompt, opções por assunto, um estilo base e um verificador.
 
-Feito para quem programa com ajuda de IA e quer que o front saia com cara de produto, não com espaçamento aleatório e menus parecendo HTML puro.
+Feito para quem programa com ajuda de IA e quer que o resultado saia com cara de produto, não com espaçamento aleatório e menus parecendo HTML puro.
 
 ## Por que existe
 
@@ -75,7 +75,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.9 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.10 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 
