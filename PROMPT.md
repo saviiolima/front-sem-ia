@@ -108,6 +108,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Mudança que passa despercebida: leve o item até o destino (ex.: o produto voa para a sacola).
 - Animação interrompível: dá para mudar de ideia no meio. Um peteleco rápido e curto já fecha a folha ou o cartão.
 - Modal ou diálogo: escureça o fundo.
+- Ação perigosa: segurar para confirmar (com o preenchimento visível) ou botão de desfazer logo depois; modal de "tem certeza?" só em último caso.
 - Ação repetida o tempo todo (ex.: menu muito usado): abre na hora, sem animação.
 - O conteúdo nunca depende da animação para aparecer: texto e imagens ficam visíveis se o script falhar, se a pessoa rolar rápido ou pedir menos movimento.
 - Resposta visível em menos de 400ms (limite de Doherty); carregando, mostre o formato da tela (skeleton).

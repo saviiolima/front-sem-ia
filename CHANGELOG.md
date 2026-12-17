@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.6.0] - 2026-12-17
+
+- `OPCOES.md`: receita para derivar a paleta a partir de uma cor (ângulo áureo) e microinterações de controles.
+- Passo 5.10 do prompt: ação perigosa com segurar para confirmar ou desfazer.
+
 ## [1.5.0] - 2026-12-15
 
 - Passo 5.11 do prompt: regras para celular (polegar, áreas seguras, teclado, toque, imagens).
