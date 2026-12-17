@@ -2,6 +2,12 @@
 
 > Modelo. Copie para a raiz do seu projeto e preencha. O agente deve criar e manter este arquivo (passo 9 do PROMPT.md).
 
+## 0. Norte
+- **Assunto do site:** [arquitetura, saúde, loja, portfólio...]
+- **O que a página precisa gerar:** [contato, venda, agendamento...]
+- **Etapa de quem chega:** [conhecendo, comparando ou pronto para decidir]
+- **Opções escolhidas:** [paleta, estilo visual, menu, movimento, formatos de oferta]
+
 ## 1. Briefing
 - **Produto:** [o que é, numa frase]
 - **Público e dispositivo:** [quem usa, em que aparelho, com que pressa]

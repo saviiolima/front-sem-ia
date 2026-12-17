@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.9.0] - 2026-12-17
+
+- Passo 11 (auditoria) do prompt: começa pelo norte (assunto, objetivo e etapa de quem chega), oferece opções para o assunto e registra as escolhas.
+- Briefing com "Assunto e objetivo"; `PADRAO-VISUAL.md` com a seção "Norte".
+
 ## [1.8.0] - 2026-12-17
 
 - `OPCOES.md`: segundo método de paleta (Fibonacci), estilos visuais e movimentos de design de produto, receita de título de abertura, lista para depois de publicar e formatos de oferta por etapa.

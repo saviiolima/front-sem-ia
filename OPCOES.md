@@ -206,6 +206,6 @@ Nunca invente prazo, avaliação ou desconto: valem as regras de dado real do pr
 Cole depois do prompt, trocando o que estiver entre colchetes:
 
 ```
-Meu site é sobre [assunto]. Destas opções, quero: paleta [letra, minha cor ou "sugira"], estilo [nome ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
+Meu site é sobre [assunto] e precisa gerar [contato, venda, agendamento...]. Destas opções, quero: paleta [letra, minha cor ou "sugira"], estilo [nome ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
 O que eu marquei como "sugira": me mostre 2 ou 3 opções com a sua recomendação antes de aplicar.
 ```

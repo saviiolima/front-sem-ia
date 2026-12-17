@@ -17,6 +17,7 @@ Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os comp
 
 1) BRIEFING (eu preencho; se faltar algo, faça UMA pergunta com todos os itens juntos e uma sugestão para cada)
 - Produto: [o que é, numa frase]
+- Assunto e objetivo: [ex.: arquitetura, saúde, loja, portfólio; e o que a página precisa gerar: contato, venda, agendamento, reconhecimento]
 - Público e dispositivo: [quem usa, em que aparelho, com que pressa]
 - Tarefa principal do usuário: [o que ele veio fazer]
 - Dados reais disponíveis: [números, textos e imagens que existem de verdade; o que não existir não se inventa]
@@ -217,9 +218,10 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 
 11) PROJETO QUE JÁ EXISTE (auditoria)
 Não reescreva o que funciona.
+0) O NORTE, ANTES DE TUDO: pergunte sobre o que é o site (arquitetura, saúde, loja, portfólio...) e o que ele precisa gerar (contato, venda, agendamento...), e em que etapa está quem chega (conhecendo, comparando ou pronto para decidir). Se eu não responder, deduza do código e do conteúdo e peça para eu confirmar. Com a resposta, ofereça opções para esse assunto (paleta, estilo visual, menu, movimento, formatos de oferta e prova; veja o OPCOES.md, se estiver disponível), com a sua recomendação. Registre o assunto, o objetivo e as escolhas no PADRAO-VISUAL.md. Daí em diante, toda correção e toda sugestão seguem esse norte.
 a) Faça o passo 0 e a conferência do passo 10.
 b) Liste os problemas por gravidade: primeiro o que quebra o uso (estouro em 360px, contraste, controles nativos, foco), depois a consistência (valores fora da escala, tokens), por último a estética.
-c) Mostre o relatório e espere meu OK antes de mudanças grandes de layout.
+c) Mostre o relatório, dizendo para cada achado se ele atrapalha o norte, e espere meu OK antes de mudanças grandes de layout.
 d) Corrija de baixo para cima: tokens, depois componentes compartilhados, depois as telas. Repita a conferência.
 
 REGRAS GERAIS
