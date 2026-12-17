@@ -201,11 +201,54 @@ Ideias por etapa de quem decide, para usar em seções de uma página ou em peç
 
 Nunca invente prazo, avaliação ou desconto: valem as regras de dado real do prompt.
 
-## 9. Como usar com o agente
+## 9. Fontes
+
+A fonte é o que mais dá personalidade a um site. O padrão do framework, sem decisão, é um dos sinais de "cara de IA". Escolha de propósito, com no máximo 2 famílias (mais uma monoespaçada, se precisar), e registre o motivo no `PADRAO-VISUAL.md`.
+
+**Pares por assunto** (títulos + texto). Todas são fontes abertas que costumam estar no Google Fonts; confira a licença e a disponibilidade antes de usar.
+
+| Assunto | Títulos | Texto | Sensação |
+|---|---|---|---|
+| Arquitetura, cultura, portfólio | Cormorant Garamond | Work Sans | elegante, editorial, calma |
+| Editorial, marca autoral | Fraunces | DM Sans | caloroso, com personalidade |
+| Blog, conteúdo longo | Source Serif 4 | Source Sans 3 | confiável, confortável de ler |
+| Saúde, bem-estar | Lora | Nunito Sans | acolhedora, humana |
+| Tecnologia, SaaS | Space Grotesk | IBM Plex Sans | técnica, moderna |
+| Finanças, serviços | IBM Plex Sans | IBM Plex Sans | sóbria, de confiança |
+| Comida, café | DM Serif Display | DM Sans | apetitosa, próxima |
+| Esporte, evento, energia | Barlow Condensed | Barlow | forte, direta |
+| Estúdio criativo, estilos gráficos | Bricolage Grotesque | DM Sans | expressiva, atual |
+| Uma família só (sem erro) | Plus Jakarta Sans, Manrope ou Figtree | a mesma | limpa e versátil |
+
+Para números e código, uma monoespaçada: JetBrains Mono ou IBM Plex Mono.
+
+**Onde encontrar fontes**
+- **[Google Fonts](https://fonts.google.com):** a mais fácil. Catálogo grande, pesquisa por estilo e idioma, a maioria com licença aberta e muitas em fonte variável. É um bom começo, sim.
+- **[Fontsource](https://fontsource.org):** as mesmas fontes abertas para instalar no projeto (npm) e hospedar você mesmo, sem buscar de terceiros.
+- **[Bunny Fonts](https://fonts.bunny.net):** uma alternativa ao Google Fonts, feita com foco em privacidade.
+- **[Fontshare](https://www.fontshare.com):** fontes gratuitas, inclusive para uso comercial, com um acervo diferente do comum.
+- **Fontes pagas** (fundições, Adobe Fonts): peça a licença **para web** e confira quantas visitas ela cobre.
+
+Confira em cada site a licença e se ele continua no ar; eu não verifiquei isso agora.
+
+**Como escolher**
+1. Pelo assunto e pela sensação da tabela acima.
+2. Teste com o **seu** texto de verdade (um título e dois parágrafos), não com "lorem ipsum".
+3. Confirme que a fonte tem **acentos e o "ç"** em todos os pesos que você vai usar.
+4. Veja no celular, com o texto do sistema aumentado.
+5. Poucos pesos (por exemplo, regular, médio e negrito).
+
+**Carregamento** (o agente cuida; vale saber)
+- Hospede a fonte no próprio site: carrega mais rápido e evita enviar dados de visitantes a terceiros (útil para a LGPD).
+- Prefira fonte variável e só o conjunto de caracteres do português.
+- `font-display: swap` e uma fonte de reserva parecida, para a página não "pular" quando a fonte chega.
+- Em app, a fonte do próprio sistema costuma ser a melhor escolha; fonte própria só quando a marca pede.
+
+## 10. Como usar com o agente
 
 Cole depois do prompt, trocando o que estiver entre colchetes:
 
 ```
-Meu site é sobre [assunto] e precisa gerar [contato, venda, agendamento...]. Destas opções, quero: paleta [letra, minha cor ou "sugira"], estilo [nome ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
+Meu site é sobre [assunto] e precisa gerar [contato, venda, agendamento...]. Destas opções, quero: paleta [letra, minha cor ou "sugira"], estilo [nome ou "sugira"], fonte [par ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
 O que eu marquei como "sugira": me mostre 2 ou 3 opções com a sua recomendação antes de aplicar.
 ```

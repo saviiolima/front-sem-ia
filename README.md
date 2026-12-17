@@ -144,6 +144,7 @@ Em vez de colar o prompt, instale uma vez e use sempre. No Claude Code:
 - **Menus, dropdowns e selects** customizados e acessíveis. **Calendário e seletor de data** no padrão do projeto, em pt-BR. Nada de controle nativo "cru".
 - **Uma cor de destaque** por projeto e um **elemento central** para cada tela, com o motivo escrito.
 - **Navegação, login e movimento**: padrões de barra de menu, login com os provedores que você escolher e animações com função.
+- **Fontes**: pares por assunto, onde encontrar (Google Fonts e outras), como escolher e como carregar sem a página pular.
 - **Celular e app**: zona do polegar, áreas seguras, teclado e toque na web; webapp instalável (PWA); e regras gerais de app nativo (iPhone e Android).
 - **Mínimos**: texto de 16px, contraste AA, alvo de toque de 44px, 360px sem rolagem horizontal, foco visível e `prefers-reduced-motion`.
 
@@ -176,7 +177,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.13 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.14 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 

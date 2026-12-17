@@ -36,7 +36,7 @@ Leia, nesta ordem: PADRAO-VISUAL.md, CLAUDE.md ou AGENTS.md, os tokens e os comp
   escuro = mesmo matiz e brilho x 0,382.
   Confira o contraste AA. Se o destaque ficar parecido com a principal ou reprovar, ajuste o matiz ou o brilho e me ofereça 2 alternativas. Explique a conta em uma linha, para eu repetir sozinho. Pergunte qual cor vira base (60%), secundária (30%) e destaque (10%).
 - Superfícies: borda sutil OU sombra suave. Elementos flutuantes (menu, popover, modal, gaveta) sempre com sombra.
-- Tipografia: até 2 famílias (mais 1 monoespaçada, opcional), com o motivo da escolha.
+- Tipografia: até 2 famílias (mais 1 monoespaçada, opcional), escolhidas DE PROPÓSITO para o assunto do produto (nunca a fonte padrão do framework por omissão), com o motivo da escolha. Só fonte de licença aberta ou licenciada para web; se eu não escolher, ofereça 2 ou 3 pares com a sua recomendação (veja o OPCOES.md, se estiver disponível). Confirme que a fonte cobre pt-BR (acentos e ç) em todos os pesos usados.
 - Tom do texto e idioma da interface: pt-BR.
 - Forma: mais arredondada ou mais reta. Uma só, em todo o projeto.
 
@@ -49,6 +49,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 3.4 Cores por papel: --bg, --surface, --sunken, --text, --text-2, --text-3, --border, --accent, --accent-fg, --success, --warning, --danger, --info (cada estado com versão suave) e --focus. Neutros levemente quentes ou frios, nunca o cinza padrão do framework. Modo escuro redefinindo OS MESMOS tokens (nunca "dark:" espalhado, nunca o claro apenas invertido). Contraste AA conferido nos dois temas.
 3.5 Sombras: 3 níveis (baixa, média, gaveta/modal), usando a cor do texto com baixa opacidade.
 3.6 Camadas: 40 (sticky) | 50 (dropdown) | 100 (modal) | 200 (toast). Nada de z-index acima de 200.
+3.6b Fontes (carregamento): hospede as fontes no próprio projeto (sem buscar de terceiros), prefira fonte variável e só o conjunto de caracteres necessário, poucos pesos, font-display: swap, fonte de reserva parecida (e com tamanho ajustado) para a página não pular quando a fonte chega, e preload só da fonte principal. Em app nativo, use a fonte do sistema, a menos que a marca peça uma própria.
 3.7 Movimento: 100ms (hover, cor) | 150ms (hover de card, foco) | 250ms (gaveta, modal, expandir). Nunca acima de 300ms em tela de trabalho. Animar transform e opacity (exceções pontuais: filter: blur na troca de ícone e clip-path ao revelar imagem). Proibido "transition: all". Respeitar prefers-reduced-motion.
 
 4) LAYOUT E COMPOSIÇÃO
@@ -174,6 +175,10 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Zoom da página nunca bloqueado. prefers-reduced-motion respeitado.
 
 7) PLANO B: SE X NÃO DER CERTO, FAÇA Y (siga a ordem; não pule para o último recurso)
+- SE a fonte escolhida não tiver acento, ç ou um peso necessário:
+  1) troque pelo outro par do mesmo clima; 2) use a fonte do sistema para aquele caso; 3) nunca deixe a fonte de reserva aparecer em parte do texto por esquecimento.
+- SE a fonte atrasar ou a página pular quando ela chega:
+  1) hospede no projeto; 2) reduza pesos e caracteres; 3) use font-display: swap com uma reserva de tamanho ajustado; 4) em último caso, use a fonte do sistema.
 - SE o texto não couber:
   1) quebre a linha; 2) desça UM degrau da escala (nunca abaixo de 16px no texto corrido nem de 12px em rótulos); 3) reorganize o layout (empilhar, alargar a coluna); 4) em títulos e nomes longos, trunque com reticências e mostre o texto completo em tooltip ou no detalhe. Nunca esconda informação essencial.
 - SE o espaço não couber:
@@ -230,7 +235,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
   pergunte antes, com 2 opções e a sua recomendação.
 
 8) SINAIS DE INTERFACE GENÉRICA (evite)
-- Visual: gradiente roxo/azul de efeito, brilho neon, vidro fosco em tudo, cinza padrão do framework, sombra cinza e pesada, emoji no lugar de ícone.
+- Visual: fonte padrão do framework sem decisão, três ou mais famílias, fonte decorativa em texto corrido, gradiente roxo/azul de efeito, brilho neon, vidro fosco em tudo, cinza padrão do framework, sombra cinza e pesada, emoji no lugar de ícone.
 - Estrutura: três cards iguais como layout padrão, o mesmo arranjo repetido em toda tela, card dentro de card, modal para tudo, carrossel automático, barra de menu padrão de 5 ícones iguais, login com abas dentro de um card.
 - Texto: "Saiba mais", "Clique aqui", "Nenhum dado encontrado", slogans vagos, números, depoimentos e logos inventados.
 - Código: valores arbitrários (p-[13px], rounded-[10px]), z-index alto, "transition: all", <div> clicável, imagem sem alt, controle nativo sem estilo, "dark:" espalhado.

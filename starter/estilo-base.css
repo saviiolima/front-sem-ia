@@ -64,6 +64,7 @@
   --radius-full: 9999px; /* avatares, pills */
 
   /* tipografia */
+  /* Troque pelas fontes escolhidas (veja o OPCOES.md) e mantenha a reserva do sistema no fim. */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-sans);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -186,6 +187,18 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Fontes próprias: hospede os arquivos no projeto e carregue assim (exemplo).
+ *
+ * @font-face {
+ *   font-family: "MinhaFonte";
+ *   src: url("/fonts/minha-fonte-variavel.woff2") format("woff2");
+ *   font-weight: 400 700;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
 
 /* base */
 body {

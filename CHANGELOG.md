@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.14.0] - 2026-12-17
+
+- `OPCOES.md`: seção de fontes, com pares por assunto, onde encontrar (Google Fonts, Fontsource, Bunny Fonts, Fontshare), como escolher e como carregar.
+- Prompt: fonte escolhida de propósito e com cobertura de pt-BR; regra de carregamento (3.6b); Plano B para fonte sem acento ou que atrasa; fonte padrão do framework entra nos sinais de interface genérica.
+- `estilo-base.css`: comentário e exemplo de `@font-face`.
+
 ## [1.13.0] - 2026-12-17
 
 - Briefing: nova pergunta de plataforma (site, webapp instalável ou app nativo).
