@@ -54,6 +54,18 @@ Já tem a cor principal da marca? Dá para derivar o resto dela em HSB (matiz, s
 - Escolha qual das quatro cores vira base (60%), secundária (30%) e destaque (10%).
 - Peça direto ao agente: "minha cor principal é #003BB2; derive as outras e me mostre o contraste".
 
+**Outro método, com a sequência de Fibonacci** (1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144). Também parte de uma cor sua, em HSB:
+
+| Papel | Como derivar | Exemplo a partir de `#6690E3` (220°, 55%, 89%) |
+|---|---|---|
+| Principal | a sua cor, com saturação e brilho tirados da sequência (ex.: 55 e 89) | `#6690E3` |
+| Texto | mesmo matiz, saturação e brilho trocados (89 e 55) | `#0F398C` |
+| Fundo | mesmo matiz, saturação 5% e brilho 100% | `#F2F6FF` |
+| Destaque | matiz + 144°; se passar de 360°, subtraia 360 | `#E36E66` |
+
+- Neste exemplo o texto sobre o fundo dá contraste de 9,8:1, mas a principal e o destaque sobre o fundo ficam abaixo de 3:1. Use-os como **fundo de botão e bloco**, com texto escuro por cima, e confira o contraste.
+- Para comparar, peça ao agente os dois métodos e escolha pelo que ficar melhor na sua marca.
+
 ## 3. Detalhes de acabamento
 
 Servem para qualquer assunto. Marque os que quiser.
@@ -108,11 +120,92 @@ Referências de estilo, para inspirar. Recrie do seu jeito, com seus textos e im
 
 Referência visitada: [oacervo.app](https://oacervo.app/), acervo de templates e componentes animados, com licença própria.
 
-## 5. Como usar com o agente
+## 5. Estilos visuais
+
+Para quem quer descobrir uma estética. Foram pensados para pôsteres e peças gráficas; no site, aplique em doses (capa, seções de destaque) e mantenha texto legível e contraste AA. Em estilos de textura e distorção, o texto de leitura fica limpo.
+
+**Estilos gráficos**
+
+| Estilo | Em uma frase |
+|---|---|
+| Folclore digital | ilustração popular cheia de detalhe, com sol, plantas e rostos |
+| Letra trocada | tipografia distorcida ou ondulada que vira textura |
+| Rosto em destaque | rosto recortado sobre fundo liso, com etiqueta |
+| Suíço pichado | grade suíça limpa com tinta ou spray por cima |
+| Manual técnico | esquemas, numeração e peça industrial, em preto e laranja |
+| Bolinha | bolinhas grandes e repetidas, em amarelo e preto |
+| Grunge | textura suja de xerox, ruído e letras cortadas |
+| Traço de criança | desenho ingênuo, em cores primárias |
+| Artesanal | colagem de recortes, papel e textura |
+| Rosto derretido | rosto distorcido, mistura de recortes e glitch |
+| Poesia de dados | linhas e pontos de dados tratados como arte |
+| Digital de sonho | céu e nuvens surreais, em cores suaves |
+| Nostalgia de PS2 | 3D antigo, verde e azul, interface de console |
+| Ciência clean | ilustração científica, fundo branco, muito ar |
+| Erro de tela | glitch e aberração de cor |
+| Prata metalizada | cromado e metal líquido |
+| Borrão de sonho | cenas desfocadas, de movimento ou de lugar vazio |
+| Letra em bloco | tipografia enorme em cores primárias |
+| Estilo nuvem | céu azul, nuvens e leveza |
+
+**Movimentos do design de produto** (inspiração de forma e de clima)
+
+| Movimento | Ideia |
+|---|---|
+| Art Nouveau | curva e natureza |
+| Futurismo | máquina e velocidade |
+| Bauhaus | a forma segue a função, com geometria |
+| Art Déco | geometria e luxo |
+| Modernismo | menos é mais |
+| Anos 50 | orgânico e funcional |
+| Pop | cor vibrante e humor |
+| Minimalismo | quanto menos, melhor |
+| Pós-modernismo | cor sem medo |
+| Design emocional | o objeto passa uma sensação |
+
+## 6. Títulos de abertura
+
+Receita para a capa de um site com foto, em seis passos:
+1. Imagem em tela cheia.
+2. Título gigante, de ponta a ponta.
+3. Quebre o título em linhas.
+4. Alinhe as linhas de forma escalonada: primeira palavra à esquerda, a do meio ao centro, a última à direita.
+5. Deixe a foto "respirar": o título não cobre o assunto principal da imagem.
+6. Para dar movimento, um leve desfoque de movimento na imagem, com as letras nítidas.
+
+No celular, volte para linhas curtas e alinhadas à esquerda se o escalonado ficar apertado.
+
+## 7. Depois de publicar o site
+
+Lista para sites públicos:
+- [ ] Cadastrar no Google Search Console.
+- [ ] Gerar o mapa do site (`sitemap.xml`) e enviar.
+- [ ] Instalar uma análise de visitas (com aviso de cookies, se couber).
+- [ ] Criar o perfil da empresa no Google, se tiver endereço ou atendimento local.
+- [ ] Definir as palavras que as pessoas pesquisam e usá-las nos textos.
+- [ ] Título e descrição próprios em cada página.
+- [ ] Funciona no celular.
+- [ ] Site rápido, com imagens leves.
+- [ ] Conseguir links de outros sites.
+- [ ] Manter atualizado.
+
+## 8. Formatos de oferta e prova (seções de venda e anúncios)
+
+Ideias por etapa de quem decide, para usar em seções de uma página ou em peças. Escolha poucas.
+
+| Etapa | Formatos |
+|---|---|
+| Topo (quem ainda não conhece) | lista de sintomas, desenho no caderno, tutorial de criador, pessoa que está vendo a situação |
+| Meio (quem compara) | escolha do editor, carta do fundador, produto com setinha, avaliação do cliente, linha do tempo |
+| Fundo (quem vai comprar) | oferta no quadro, kit em destaque, título com prazo, faixa de promoção, cartão animado, bloco de notas |
+
+Nunca invente prazo, avaliação ou desconto: valem as regras de dado real do prompt.
+
+## 9. Como usar com o agente
 
 Cole depois do prompt, trocando o que estiver entre colchetes:
 
 ```
-Meu site é sobre [assunto]. Destas opções, quero: paleta [letra ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
+Meu site é sobre [assunto]. Destas opções, quero: paleta [letra, minha cor ou "sugira"], estilo [nome ou "sugira"], menu [número ou "sugira"], e os detalhes [lista].
 O que eu marquei como "sugira": me mostre 2 ou 3 opções com a sua recomendação antes de aplicar.
 ```

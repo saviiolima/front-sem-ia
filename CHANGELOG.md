@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.8.0] - 2026-12-17
+
+- `OPCOES.md`: segundo método de paleta (Fibonacci), estilos visuais e movimentos de design de produto, receita de título de abertura, lista para depois de publicar e formatos de oferta por etapa.
+- Passo 4 do prompt: hierarquia, impressão dos 3 segundos e cor com significado variável.
+- Passo 10 do prompt: itens para site público.
+
 ## [1.7.0] - 2026-12-17
 
 - Passo 2 do prompt: quando a pessoa traz uma cor, o agente deriva as outras (com a conta), confere o contraste e oferece alternativas.

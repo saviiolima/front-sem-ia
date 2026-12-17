@@ -56,6 +56,9 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Editar no próprio lugar ou em gaveta lateral antes de abrir modal.
 - Toda lista, tabela ou área de dados tem 3 estados: vazio (diz o que fazer), carregando (skeleton) e erro (com "tentar de novo").
 - No mobile, empilhe e coloque a ação principal antes dos elementos decorativos.
+- Hierarquia: uma coisa guia o olhar por tela (tamanho, posição, espaço e contraste decidem o que se vê primeiro). Espaço vazio não é espaço perdido: ele separa e agrupa.
+- Impressão dos 3 segundos: antes de ler, a pessoa já entende o que é o site e para quem, pela cor, pelo contraste e pela composição.
+- Cor tem significado que muda com a cultura e o contexto: nunca use só a cor para comunicar estado ou erro; some texto ou ícone.
 
 5) COMPONENTES
 5.1 Botões
@@ -207,6 +210,7 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 
 10) CONFERÊNCIA (em toda tarefa que mexe em tela)
 - Crie um verificador simples, sem dependências externas, que acuse os itens de código do passo 8 e rode junto com o build e o lint. ERRO bloqueia; AVISO pede conserto ou um comentário "exceção: motivo". (Pode usar scripts/checar-estilo.mjs deste repositório.)
+- Site público: cada página com título e descrição próprios, imagens leves e funcionando no celular (a lista completa, com Search Console e mapa do site, está no OPCOES.md).
 - Com navegador disponível: confira 360, 768 e 1280px, nos modos claro e escuro. Procure rolagem horizontal, texto pequeno, contraste baixo, alvo de toque abaixo de 44px, imagem sem dimensão e mais de um elemento em destaque cheio por tela.
 - Perguntas finais: dá para reconhecer o produto só pelo visual? A ação principal aparece sem rolar em 360x640? No celular, com o teclado aberto, dá para terminar a tarefa? Algo só funciona com mouse? Se não houver aparelho real, diga que testou só pela simulação. O modo escuro foi desenhado ou só invertido? Telas de assuntos diferentes têm formatos diferentes?
 - Só diga que terminou depois de corrigir o que apareceu e repetir a conferência.
