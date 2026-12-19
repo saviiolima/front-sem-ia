@@ -116,6 +116,16 @@ Cada campo a mais é um motivo para desistir. Em vez do formulário longo de sem
 - Em qualquer um: diga o que acontece depois ("respondemos em até 1 dia útil") e confirme o envio na tela. Quem escolheu a mensagem pronta precisa saber que ainda falta apertar enviar no aplicativo.
 - Dá para **medir**: compare quantas pessoas chegam ao contato antes e depois da troca, no mesmo período. Não prometa um percentual antes de medir no seu site.
 
+**Painel ou sistema com dados**
+- [ ] Título simples no topo, sem faixa de boas-vindas; a data ou o período ao lado.
+- [ ] As ações principais (por exemplo, depositar, sacar, transferir) juntas e perto do que afetam.
+- [ ] Um bloco central com a cor de destaque (o gráfico principal); o resto neutro.
+- [ ] Sem número repetido: o que o gráfico já mostra não precisa de cartão próprio.
+- [ ] Itens do mesmo tipo empilhados em um lugar só (por exemplo, os cartões), em vez de um bloco para cada.
+- [ ] Gastos por categoria em lista ou em cartões pequenos com o valor escrito; rosca só com poucas fatias.
+- [ ] Gráfico com o valor do ponto escolhido em destaque, lido sem precisar adivinhar pela escala.
+- [ ] Transações ou registros em lista com o status escrito (Concluída, Em andamento), não só pela cor.
+
 **Catálogo ou lista grande**
 - [ ] Filtros por categoria com a contagem de itens em cada um.
 - [ ] Prévia ao vivo dentro do próprio cartão.

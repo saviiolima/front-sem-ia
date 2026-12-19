@@ -66,6 +66,8 @@ Identifique antes a stack (Tailwind e versão, CSS modules, CSS global) e adapte
 - Hierarquia: uma coisa guia o olhar por tela (tamanho, posição, espaço e contraste decidem o que se vê primeiro). Espaço vazio não é espaço perdido: ele separa e agrupa.
 - Impressão dos 3 segundos: antes de ler, a pessoa já entende o que é o site e para quem, pela cor, pelo contraste e pela composição.
 - Cor tem significado que muda com a cultura e o contexto: nunca use só a cor para comunicar estado ou erro; some texto ou ícone.
+- Monte primeiro em cinza: resolva estrutura, hierarquia e espaçamento sem cor. Só depois aplique o destaque, concentrado onde o olho deve ir.
+- Painéis e telas com dados: cada número aparece em um lugar só (se o cartão repete o que o gráfico já diz, tire um dos dois). Só entra métrica que leva a uma decisão. A ação fica perto do que ela afeta, e o botão diz o que vai acontecer, com contexto ("Relatório de julho" em vez de "Criar relatório"). Com muitas categorias, uma lista ou barras com o valor escrito se leem melhor que gráfico de rosca.
 
 5) COMPONENTES
 5.1 Botões
@@ -258,7 +260,7 @@ Só se aplica se o produto tiver servidor, banco de dados, login, pagamento ou e
 
 8) SINAIS DE INTERFACE GENÉRICA (evite)
 - Visual: fonte padrão do framework sem decisão, três ou mais famílias, fonte decorativa em texto corrido, gradiente roxo/azul de efeito, brilho neon, vidro fosco em tudo, cinza padrão do framework, sombra cinza e pesada, emoji no lugar de ícone.
-- Estrutura: três cards iguais como layout padrão, o mesmo arranjo repetido em toda tela, card dentro de card, modal para tudo, carrossel automático, barra de menu padrão de 5 ícones iguais, login com abas dentro de um card.
+- Estrutura: três cards iguais como layout padrão, o mesmo arranjo repetido em toda tela, card dentro de card, modal para tudo, carrossel automático, barra de menu padrão de 5 ícones iguais, login com abas dentro de um card, faixa de boas-vindas ocupando o topo de um painel, fileira de quatro cartões de métrica iguais repetindo o que o gráfico mostra, rosca com muitas fatias.
 - Texto: "Saiba mais", "Clique aqui", "Nenhum dado encontrado", slogans vagos, números, depoimentos e logos inventados.
 - Código: valores arbitrários (p-[13px], rounded-[10px]), z-index alto, "transition: all", <div> clicável, imagem sem alt, controle nativo sem estilo, "dark:" espalhado.
 - Bastidores: chave ou senha escrita no código, .env no repositório, CORS aberto para todos, erro técnico na tela, login sem limite de tentativas, validação só no navegador, SQL montado colando texto.

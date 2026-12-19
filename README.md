@@ -180,7 +180,7 @@ node scripts/checar-estilo.mjs ./meu-projeto --ignorar=legado,vendor
 
 ## Estado do projeto
 
-É a v1.18 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
+É a v1.19 e **ainda precisa de uso real em mais projetos**. Se algo falhar, ficar ambíguo ou faltar um caso no Plano B, abra uma issue contando o que aconteceu: é assim que ele melhora.
 
 ## Licença
 

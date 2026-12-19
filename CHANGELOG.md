@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.19.0] - 2026-12-19
+
+- Prompt, passo 4: montar em cinza antes de colorir e regras para painéis (número em um lugar só, ação perto do que afeta, botão com contexto, lista no lugar de rosca com muitas categorias).
+- Sinais de interface genérica: faixa de boas-vindas, fileira de cartões de métrica repetidos e rosca com muitas fatias.
+- `OPCOES.md`: ideias para painel ou sistema com dados.
+
 ## [1.18.0] - 2026-12-17
 
 - Prompt: pergunta de servidor e dados no briefing; passo 5.14 (bastidores) com segredos, validação, permissões, login, banco, pagamento, erros, abuso, arquivos, LGPD e dependências; três casos novos no Plano B; sinais genéricos e conferência de bastidores; na auditoria, segredo no código vem primeiro.
